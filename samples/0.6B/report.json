@@ -1,0 +1,164 @@
+[
+ {
+  "file": "a-1",
+  "text": "아",
+  "seconds": 0.58,
+  "heard": "아"
+ },
+ {
+  "file": "a-2",
+  "text": "아",
+  "seconds": 0.53,
+  "heard": "어?"
+ },
+ {
+  "file": "a-3",
+  "text": "아",
+  "seconds": 0.96,
+  "heard": "음"
+ },
+ {
+  "file": "eo-1",
+  "text": "어",
+  "seconds": 0.53,
+  "heard": "어..."
+ },
+ {
+  "file": "eo-2",
+  "text": "어",
+  "seconds": 0.58,
+  "heard": "오"
+ },
+ {
+  "file": "eo-3",
+  "text": "어",
+  "seconds": 1.34,
+  "heard": "아.."
+ },
+ {
+  "file": "ga-1",
+  "text": "가",
+  "seconds": 0.47,
+  "heard": "가"
+ },
+ {
+  "file": "ga-2",
+  "text": "가",
+  "seconds": 6.62,
+  "heard": "탁에 비어 가오, 시험을 소나, 구려지으로 말이요. 정미다이. 다른 내는"
+ },
+ {
+  "file": "ga-3",
+  "text": "가",
+  "seconds": 0.94,
+  "heard": "가"
+ },
+ {
+  "file": "ka-1",
+  "text": "카",
+  "seconds": 1.52,
+  "heard": "시청해주셔서 감사합니다."
+ },
+ {
+  "file": "ka-2",
+  "text": "카",
+  "seconds": 2.22,
+  "heard": "카운트 데시치오고"
+ },
+ {
+  "file": "ka-3",
+  "text": "카",
+  "seconds": 0.83,
+  "heard": "구독!"
+ },
+ {
+  "file": "giyeok-1",
+  "text": "기역",
+  "seconds": 0.36,
+  "heard": "기여"
+ },
+ {
+  "file": "giyeok-2",
+  "text": "기역",
+  "seconds": 0.43,
+  "heard": "기호."
+ },
+ {
+  "file": "giyeok-3",
+  "text": "기역",
+  "seconds": 1.43,
+  "heard": "흐흐흐흐흐흐흐"
+ },
+ {
+  "file": "keopi-1",
+  "text": "커피",
+  "seconds": 0.58,
+  "heard": "커피!"
+ },
+ {
+  "file": "keopi-2",
+  "text": "커피",
+  "seconds": 4.18,
+  "heard": "펌피 삽비오는에게서 쯔"
+ },
+ {
+  "file": "keopi-3",
+  "text": "커피",
+  "seconds": 0.94,
+  "heard": "굿도 있습니다."
+ },
+ {
+  "file": "eomeoni-1",
+  "text": "어머니",
+  "seconds": 0.62,
+  "heard": "어머니"
+ },
+ {
+  "file": "eomeoni-2",
+  "text": "어머니",
+  "seconds": 0.6,
+  "heard": "어머니"
+ },
+ {
+  "file": "eomeoni-3",
+  "text": "어머니",
+  "seconds": 0.49,
+  "heard": "어머니."
+ },
+ {
+  "file": "hwajangsil-1",
+  "text": "화장실",
+  "seconds": 0.58,
+  "heard": "화장실"
+ },
+ {
+  "file": "hwajangsil-2",
+  "text": "화장실",
+  "seconds": 0.58,
+  "heard": "화장실"
+ },
+ {
+  "file": "hwajangsil-3",
+  "text": "화장실",
+  "seconds": 0.6,
+  "heard": "화장실!"
+ },
+ {
+  "file": "mul-jom-1",
+  "text": "물 좀 주시겠어요?",
+  "seconds": 1.96,
+  "heard": "흠, 물 좀 주시겠어요?"
+ },
+ {
+  "file": "mul-jom-2",
+  "text": "물 좀 주시겠어요?",
+  "seconds": 2.11,
+  "heard": "물 좀 주시겠어요?"
+ },
+ {
+  "file": "mul-jom-3",
+  "text": "물 좀 주시겠어요?",
+  "seconds": 6.92,
+  "heard": "반쇼는 무뼈홍 배는 차 저도 여쭈"
+ }
+]

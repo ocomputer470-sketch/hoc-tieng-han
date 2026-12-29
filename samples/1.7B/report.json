@@ -1,0 +1,164 @@
+[
+ {
+  "file": "a-1",
+  "text": "아",
+  "seconds": 0.6,
+  "heard": "아"
+ },
+ {
+  "file": "a-2",
+  "text": "아",
+  "seconds": 0.58,
+  "heard": "아"
+ },
+ {
+  "file": "a-3",
+  "text": "아",
+  "seconds": 0.41,
+  "heard": "아"
+ },
+ {
+  "file": "eo-1",
+  "text": "어",
+  "seconds": 0.36,
+  "heard": "오"
+ },
+ {
+  "file": "eo-2",
+  "text": "어",
+  "seconds": 0.49,
+  "heard": "어"
+ },
+ {
+  "file": "eo-3",
+  "text": "어",
+  "seconds": 2.6,
+  "heard": "응"
+ },
+ {
+  "file": "ga-1",
+  "text": "가",
+  "seconds": 7.38,
+  "heard": "하... 하... 카..."
+ },
+ {
+  "file": "ga-2",
+  "text": "가",
+  "seconds": 0.49,
+  "heard": "가"
+ },
+ {
+  "file": "ga-3",
+  "text": "가",
+  "seconds": 0.66,
+  "heard": "다"
+ },
+ {
+  "file": "ka-1",
+  "text": "카",
+  "seconds": 7.78,
+  "heard": "하.. 음.. 스.. 아하핳! 으아.."
+ },
+ {
+  "file": "ka-2",
+  "text": "카",
+  "seconds": 1.26,
+  "heard": "컷!"
+ },
+ {
+  "file": "ka-3",
+  "text": "카",
+  "seconds": 0.79,
+  "heard": "컷"
+ },
+ {
+  "file": "giyeok-1",
+  "text": "기역",
+  "seconds": 1.86,
+  "heard": "기억!"
+ },
+ {
+  "file": "giyeok-2",
+  "text": "기역",
+  "seconds": 7.86,
+  "heard": "기억, 가져봐 놓고 집요단 내 천, 워저 콘처터 첫터, 하줬어 지 잇..."
+ },
+ {
+  "file": "giyeok-3",
+  "text": "기역",
+  "seconds": 3.2,
+  "heard": "기업, 갠전의 선면은 슬피빅커리"
+ },
+ {
+  "file": "keopi-1",
+  "text": "커피",
+  "seconds": 0.5,
+  "heard": "코피"
+ },
+ {
+  "file": "keopi-2",
+  "text": "커피",
+  "seconds": 0.55,
+  "heard": "커피"
+ },
+ {
+  "file": "keopi-3",
+  "text": "커피",
+  "seconds": 0.58,
+  "heard": "커피"
+ },
+ {
+  "file": "eomeoni-1",
+  "text": "어머니",
+  "seconds": 0.9,
+  "heard": "어머니"
+ },
+ {
+  "file": "eomeoni-2",
+  "text": "어머니",
+  "seconds": 0.68,
+  "heard": "어머니"
+ },
+ {
+  "file": "eomeoni-3",
+  "text": "어머니",
+  "seconds": 1.22,
+  "heard": "어머니..."
+ },
+ {
+  "file": "hwajangsil-1",
+  "text": "화장실",
+  "seconds": 0.68,
+  "heard": "화장실"
+ },
+ {
+  "file": "hwajangsil-2",
+  "text": "화장실",
+  "seconds": 0.81,
+  "heard": "화장실"
+ },
+ {
+  "file": "hwajangsil-3",
+  "text": "화장실",
+  "seconds": 0.7,
+  "heard": "화장실"
+ },
+ {
+  "file": "mul-jom-1",
+  "text": "물 좀 주시겠어요?",
+  "seconds": 2.9,
+  "heard": "물 좀 주시겠어요?"
+ },
+ {
+  "file": "mul-jom-2",
+  "text": "물 좀 주시겠어요?",
+  "seconds": 1.06,
+  "heard": "물 좀 주시겠어요?"
+ },
+ {
+  "file": "mul-jom-3",
+  "text": "물 좀 주시겠어요?",
+  "seconds": 1.28,
+  "heard": "물 좀 주시겠어요?"
+ }
+]
