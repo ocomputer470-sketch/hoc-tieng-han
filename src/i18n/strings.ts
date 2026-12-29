@@ -49,7 +49,7 @@ const vi = {
   review: 'Các chữ cần ôn lại',
   retryWrong: 'Làm lại các chữ sai',
   again: 'Làm bài khác',
-  noVoice: 'Máy này chưa có giọng đọc tiếng Hàn nên nút nghe không hoạt động.',
+  noVoice: 'Máy này chưa có giọng đọc tiếng Hàn nên chưa nghe được chữ đơn. Phần lớn từ ví dụ vẫn nghe được.',
   noVoiceHow: 'Cách thêm giọng',
   noVoiceSteps: [
     'Android: mở Cài đặt, tìm “chuyển văn bản thành giọng nói”, rồi cài dữ liệu giọng tiếng Hàn.',
@@ -112,7 +112,7 @@ const en: Strings = {
   review: 'Letters to review',
   retryWrong: 'Retry missed letters',
   again: 'Take another quiz',
-  noVoice: 'This device has no Korean voice, so the listen buttons won’t work.',
+  noVoice: 'This device has no Korean voice, so single letters can’t be played. Most example words still play.',
   noVoiceHow: 'How to add a voice',
   noVoiceSteps: [
     'Android: open Settings, search “text-to-speech”, then install Korean voice data.',
@@ -173,7 +173,7 @@ const ko: Strings = {
   review: '다시 볼 글자',
   retryWrong: '틀린 글자 다시 풀기',
   again: '다른 퀴즈 풀기',
-  noVoice: '이 기기에 한국어 음성이 없어서 듣기 버튼이 작동하지 않아요.',
+  noVoice: '이 기기에 한국어 음성이 없어서 낱글자는 들을 수 없어요. 예시 단어는 대부분 들을 수 있어요.',
   noVoiceHow: '음성 추가 방법',
   noVoiceSteps: [
     'Android: 설정에서 ‘텍스트 음성 변환’을 찾아 한국어 음성 데이터를 설치하세요.',

@@ -1,0 +1,59 @@
+name: Tạo file giọng đọc
+
+# Chỉ chạy khi đổi danh sách từ. Kết quả nằm ở nhánh voice-files, chưa đụng vào web.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: [tools/voice/texts.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -q && sudo apt-get install -yq sox ffmpeg
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q qwen-tts==0.1.1
+      - run: python tools/voice/generate.py ${{ matrix.shard }} 4 out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ matrix.shard }}
+          path: out
+
+  publish:
+    needs: generate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          path: voice
+          merge-multiple: true
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan voice-files
+          git rm -rfq --cached .
+          git add voice
+          git commit -qm "File giọng đọc"
+          git push -f origin voice-files
