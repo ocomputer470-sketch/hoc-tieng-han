@@ -6,6 +6,7 @@ import { useStrings } from './i18n/useStrings'
 import { Home } from './pages/Home'
 import { Learn } from './pages/Learn'
 import { Quiz } from './pages/Quiz'
+import { Octopus } from './pixel/Octopus'
 import { useProgress } from './progress/ProgressContext'
 import { useRoute } from './router'
 
@@ -38,7 +39,7 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <a className="brand" href="#/">
-          <span className="brand-mark" lang="ko" aria-hidden="true">한</span>
+          <Octopus className="brand-mark" />
           {s.appName}
         </a>
         <div className="langs" role="group" aria-label={s.language}>
