@@ -1,0 +1,49 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import type { Lang } from '../content/types'
+import { emptyProgress, type Answer, type ProgressData, type ProgressStore } from './store'
+
+interface ProgressApi {
+  data: ProgressData
+  /** true khi trình duyệt không cho lưu (chế độ ẩn danh, hết chỗ...) */
+  saveFailed: boolean
+  setLang(lang: Lang): void
+  markSeen(letterId: string): void
+  addAnswer(answer: Answer): void
+}
+
+const Ctx = createContext<ProgressApi | null>(null)
+
+export function ProgressProvider({ store, children }: { store: ProgressStore; children: ReactNode }) {
+  const [data, setData] = useState<ProgressData | null>(null)
+  const [saveFailed, setSaveFailed] = useState(false)
+
+  useEffect(() => {
+    store.load().then(setData, () => {
+      setSaveFailed(true)
+      setData(emptyProgress())
+    })
+  }, [store])
+
+  const actions = useMemo(() => {
+    // Cập nhật màn hình ngay, rồi lưu phía sau.
+    const update = (fn: (d: ProgressData) => ProgressData, save: () => Promise<void>) => {
+      setData((d) => (d ? fn(d) : d))
+      save().catch(() => setSaveFailed(true))
+    }
+    return {
+      setLang: (lang: Lang) => update((d) => ({ ...d, lang }), () => store.setLang(lang)),
+      markSeen: (id: string) =>
+        update((d) => (d.seen.includes(id) ? d : { ...d, seen: [...d.seen, id] }), () => store.markSeen(id)),
+      addAnswer: (a: Answer) => update((d) => ({ ...d, answers: [...d.answers, a] }), () => store.addAnswer(a)),
+    }
+  }, [store])
+
+  if (!data) return null
+  return <Ctx.Provider value={{ data, saveFailed, ...actions }}>{children}</Ctx.Provider>
+}
+
+export function useProgress(): ProgressApi {
+  const api = useContext(Ctx)
+  if (!api) throw new Error('useProgress phải nằm trong ProgressProvider')
+  return api
+}
