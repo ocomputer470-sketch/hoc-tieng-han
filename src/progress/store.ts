@@ -1,4 +1,5 @@
 import type { Lang } from '../content/types'
+import { DEFAULT_THEME, type Theme } from '../theme/themes'
 
 export type QuizMode = 'look' | 'listen'
 
@@ -13,6 +14,7 @@ export interface Answer {
 
 export interface ProgressData {
   lang: Lang
+  theme: Theme
   /** ID các chữ đã mở thẻ */
   seen: string[]
   /** Toàn bộ lịch sử trả lời, để sau này làm phần ôn thông minh */
@@ -26,8 +28,9 @@ export interface ProgressData {
 export interface ProgressStore {
   load(): Promise<ProgressData>
   setLang(lang: Lang): Promise<void>
+  setTheme(theme: Theme): Promise<void>
   markSeen(letterId: string): Promise<void>
   addAnswer(answer: Answer): Promise<void>
 }
 
-export const emptyProgress = (): ProgressData => ({ lang: 'vi', seen: [], answers: [] })
+export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, seen: [], answers: [] })

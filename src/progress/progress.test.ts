@@ -13,19 +13,25 @@ test('lưu rồi mở lại vẫn còn tiến độ', async () => {
   const storage = fakeStorage()
   const store = createBrowserStore(() => storage)
   await store.setLang('ko')
+  await store.setTheme('honey')
   await store.markSeen('v-a')
   await store.markSeen('v-a')
   await store.addAnswer(answer(true))
-  expect(await createBrowserStore(() => storage).load()).toEqual({ lang: 'ko', seen: ['v-a'], answers: [answer(true)] })
+  expect(await createBrowserStore(() => storage).load()).toEqual({ lang: 'ko', theme: 'honey', seen: ['v-a'], answers: [answer(true)] })
 })
 
 test('dữ liệu hỏng thì bắt đầu lại thay vì làm sập web', async () => {
-  for (const bad of ['{', 'null', '{"lang":"xx","seen":1}'])
-    expect(await createBrowserStore(() => fakeStorage(bad)).load()).toEqual({ lang: 'vi', seen: [], answers: [] })
+  for (const bad of ['{', 'null', '{"lang":"xx","theme":"xx","seen":1}'])
+    expect(await createBrowserStore(() => fakeStorage(bad)).load()).toEqual({ lang: 'vi', theme: 'wood', seen: [], answers: [] })
+})
+
+test('tiến độ lưu trước khi có chủ đề vẫn giữ nguyên', async () => {
+  const old = { lang: 'en', seen: ['v-a'], answers: [answer(true)] }
+  expect(await createBrowserStore(() => fakeStorage(JSON.stringify(old))).load()).toEqual({ ...old, theme: 'wood' })
 })
 
 test('đúng 3 lần liền là thuộc, sai một lần thì quay lại đang học', () => {
-  const data = { lang: 'vi' as const, seen: [], answers: [answer(false), answer(true), answer(true)] }
+  const data = { lang: 'vi' as const, theme: 'wood' as const, seen: [], answers: [answer(false), answer(true), answer(true)] }
   expect(letterStatus({ ...data, answers: [] }, 'v-a')).toBe('new')
   expect(letterStatus(data, 'v-a')).toBe('learning')
   data.answers.push(answer(true))

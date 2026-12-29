@@ -3,6 +3,9 @@ import type { Lang } from '../content/types'
 const vi = {
   appName: 'Học chữ Hàn',
   language: 'Ngôn ngữ giao diện',
+  theme: 'Chủ đề giao diện',
+  themes: { wood: 'Nâu gỗ', sea: 'Biển đêm', pink: 'Hồng kem', mint: 'Xanh mint', vanilla: 'Vàng kem vanilla', honey: 'Ong mật', fruit: 'Trái cây' },
+  done: 'Xong',
   homeTitle: '24 chữ Hàn cơ bản',
   homeLead: 'Học nguyên âm trước, vì phụ âm phải ghép với nguyên âm mới đọc được.',
   known: (n: number, total: number) => `Đã thuộc ${n}/${total} chữ`,
@@ -63,6 +66,9 @@ export type Strings = typeof vi
 const en: Strings = {
   appName: 'Learn Hangul',
   language: 'Interface language',
+  theme: 'Theme',
+  themes: { wood: 'Cocoa wood', sea: 'Night sea', pink: 'Pink cream', mint: 'Mint', vanilla: 'Vanilla cream', honey: 'Honeybee', fruit: 'Fruit' },
+  done: 'Done',
   homeTitle: '24 basic Korean letters',
   homeLead: 'Start with vowels: a consonant needs a vowel before you can say it.',
   known: (n, total) => `${n} of ${total} letters learned`,
@@ -121,6 +127,9 @@ const en: Strings = {
 const ko: Strings = {
   appName: '한글 배우기',
   language: '화면 언어',
+  theme: '화면 테마',
+  themes: { wood: '나무 갈색', sea: '밤바다', pink: '핑크 크림', mint: '민트', vanilla: '바닐라 크림', honey: '꿀벌', fruit: '과일' },
+  done: '완료',
   homeTitle: '기본 한글 24자',
   homeLead: '모음부터 배워요. 자음은 모음과 합쳐야 읽을 수 있어요.',
   known: (n, total) => `${total}자 중 ${n}자를 익혔어요`,

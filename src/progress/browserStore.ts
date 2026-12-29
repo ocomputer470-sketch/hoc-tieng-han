@@ -1,3 +1,4 @@
+import { isTheme } from '../theme/themes'
 import { emptyProgress, type ProgressData, type ProgressStore } from './store'
 
 const KEY = 'hoc-tieng-han:v1'
@@ -16,6 +17,7 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
     const base = emptyProgress()
     return {
       lang: saved?.lang === 'ko' || saved?.lang === 'en' ? saved.lang : base.lang,
+      theme: isTheme(saved?.theme) ? saved.theme : base.theme,
       seen: Array.isArray(saved?.seen) ? saved.seen : base.seen,
       answers: Array.isArray(saved?.answers) ? saved.answers : base.answers,
     }
@@ -32,6 +34,9 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
     },
     async setLang(lang) {
       change((d) => ({ ...d, lang }))
+    },
+    async setTheme(theme) {
+      change((d) => ({ ...d, theme }))
     },
     async markSeen(id) {
       change((d) => (d.seen.includes(id) ? d : { ...d, seen: [...d.seen, id] }))

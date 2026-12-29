@@ -89,3 +89,19 @@ export const LESSON_ICONS: Record<string, string[]> = {
     '............',
   ],
 }
+
+/** Bảng màu vẽ, cho nút đổi chủ đề */
+export const PALETTE = [
+  '...ssssss...',
+  '..swwwwwws..',
+  '.swrrwwbbws.',
+  'swwrrwwbbwws',
+  'swwwwwwwwwws',
+  'swyywwwwwggs',
+  'swyywwwwwggs',
+  'swwwwwwsswws',
+  'swvvwwws.ss.',
+  '.svvwwwws...',
+  '..swwwwws...',
+  '...sssss....',
+]

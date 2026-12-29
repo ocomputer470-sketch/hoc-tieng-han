@@ -1,0 +1,93 @@
+/* Màu của từng chủ đề. Thêm chủ đề mới: thêm một khối ở đây và một dòng trong theme/themes.ts.
+   Nguyên âm và phụ âm luôn có hai màu khác nhau để dễ phân biệt. */
+
+/* Nâu gỗ */
+:root, [data-theme='wood'] {
+  color-scheme: dark;
+  --ground: #4a3024; --paper: #34322d; --shade: #23211d; --shine: #6d6b5e;
+  --well: #24221e; --ink: #fff6e6; --muted: #d6c8b3; --line: #6d6b5e;
+  --dark: #191613; --rule: #4a483f; --vowel: #ffb657; --vowel-soft: #5b4122;
+  --consonant: #8ad9ee; --consonant-soft: #264956; --primary: #8ad9ee; --primary-soft: #264956;
+  --on-accent: #191613; --bubble: #fff6e6; --good: #97e58f; --good-soft: #274a2c;
+  --bad: #ffa09a; --bad-soft: #5c2a2b; --oct-edge: #a8405f; --oct-body: #ff9db5;
+  --oct-light: #ffd3de; --oct-shade: #e87996; --oct-cheek: #ff6f91;
+}
+
+/* Biển đêm */
+[data-theme='sea'] {
+  color-scheme: dark;
+  --ground: #14294d; --paper: #1e3a63; --shade: #152b4c; --shine: #4c6f9f;
+  --well: #122748; --ink: #eef6ff; --muted: #b9cbe5; --line: #5d80b0;
+  --dark: #0a1730; --rule: #36557f; --vowel: #ffc46b; --vowel-soft: #4f4640;
+  --consonant: #7fe0e6; --consonant-soft: #1d5468; --primary: #7fe0e6; --primary-soft: #1d5468;
+  --on-accent: #0a1730; --bubble: #eef6ff; --good: #97e58f; --good-soft: #274a2c;
+  --bad: #ffa09a; --bad-soft: #5c2a2b; --oct-edge: #6a4bb0; --oct-body: #b79bf5;
+  --oct-light: #dccfff; --oct-shade: #9a7be0; --oct-cheek: #ff8fc0;
+}
+
+/* Hồng kem */
+[data-theme='pink'] {
+  color-scheme: light;
+  --ground: #ffdfe6; --paper: #fff6f2; --shade: #f3cfd6; --shine: #ffffff;
+  --well: #ffffff; --ink: #47232f; --muted: #7a4c5a; --line: #cf8fa1;
+  --dark: #8f4a5f; --rule: #efc4cd; --vowel: #a8400c; --vowel-soft: #ffe0c7;
+  --consonant: #7440ad; --consonant-soft: #ecdcfb; --primary: #b8265a; --primary-soft: #ffd3e0;
+  --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #c4557a; --oct-body: #ffa9c2;
+  --oct-light: #ffdfe8; --oct-shade: #f084a5; --oct-cheek: #ff5f8a;
+}
+
+/* Xanh mint */
+[data-theme='mint'] {
+  color-scheme: light;
+  --ground: #cdeee0; --paper: #f6fffa; --shade: #cfe9de; --shine: #ffffff;
+  --well: #ffffff; --ink: #173a33; --muted: #3f6158; --line: #7fb8a3;
+  --dark: #2f6b5b; --rule: #c2e2d5; --vowel: #a5430a; --vowel-soft: #ffe3c9;
+  --consonant: #0f626b; --consonant-soft: #cdeef0; --primary: #12694f; --primary-soft: #c5efdc;
+  --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #2b7d69; --oct-body: #7fdcc0;
+  --oct-light: #c9f6e8; --oct-shade: #5cc2a5; --oct-cheek: #ff9fb0;
+}
+
+/* Vàng kem vanilla */
+[data-theme='vanilla'] {
+  color-scheme: light;
+  --ground: #fff0c2; --paper: #fffbee; --shade: #f1e1b4; --shine: #ffffff;
+  --well: #ffffff; --ink: #46331a; --muted: #6b5435; --line: #cdab63;
+  --dark: #8a6a35; --rule: #ecd9a4; --vowel: #a54606; --vowel-soft: #ffe2bd;
+  --consonant: #256083; --consonant-soft: #d6ecf7; --primary: #7d5200; --primary-soft: #ffe9ae;
+  --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #a9793a; --oct-body: #ffe6a6;
+  --oct-light: #fffbe6; --oct-shade: #f0c877; --oct-cheek: #ffab91;
+}
+
+/* Ong mật */
+[data-theme='honey'] {
+  color-scheme: light;
+  --ground: #ffc93c; --paper: #fff6d6; --shade: #f2dc9a; --shine: #ffffff;
+  --well: #fffdf4; --ink: #2b1c06; --muted: #5a4212; --line: #b98a1c;
+  --dark: #2b1c06; --rule: #ecd48a; --vowel: #8f3110; --vowel-soft: #ffdfb8;
+  --consonant: #1f4a72; --consonant-soft: #d5e6f2; --primary: #2b1c06; --primary-soft: #ffdf7a;
+  --on-accent: #ffe07a; --bubble: #fffdf4; --good: #1c6b33; --good-soft: #d3f0d3;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #3a2508; --oct-body: #ffd83f;
+  --oct-light: #fff3b0; --oct-shade: #6b4512; --oct-cheek: #ff8f5a;
+}
+
+/* Trái cây */
+[data-theme='fruit'] {
+  color-scheme: light;
+  --ground: #fff0dc; --paper: #fffdf7; --shade: #f6dfc9; --shine: #ffffff;
+  --well: #ffffff; --ink: #3b1f2b; --muted: #6a4852; --line: #dc9a86;
+  --dark: #7b3b4d; --rule: #f1d5c4; --vowel: #bd1f3e; --vowel-soft: #ffd9dd;
+  --consonant: #3b6511; --consonant-soft: #e1f2c4; --primary: #6b3fa0; --primary-soft: #e8daf8;
+  --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #b4510f; --oct-body: #ffab4d;
+  --oct-light: #ffdf9f; --oct-shade: #f08a2c; --oct-cheek: #ff6b6b;
+}
+
+/* Trái cây: mỗi bài một màu */
+[data-theme='fruit'] .vowel .lesson:nth-of-type(1) { --paper: #ffeaec; }
+[data-theme='fruit'] .vowel .lesson:nth-of-type(2) { --paper: #fff0d6; }
+[data-theme='fruit'] .consonant .lesson:nth-of-type(1) { --paper: #eef8d8; }
+[data-theme='fruit'] .consonant .lesson:nth-of-type(2) { --paper: #e5f1fb; }
+[data-theme='fruit'] .consonant .lesson:nth-of-type(3) { --paper: #f1e8fb; }
