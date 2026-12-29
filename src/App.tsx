@@ -6,8 +6,11 @@ import { useStrings } from './i18n/useStrings'
 import { Home } from './pages/Home'
 import { Learn } from './pages/Learn'
 import { Quiz } from './pages/Quiz'
+import { Octopus } from './pixel/Octopus'
 import { useProgress } from './progress/ProgressContext'
 import { useRoute } from './router'
+import { Backdrop } from './theme/Backdrop'
+import { ThemePicker } from './theme/ThemePicker'
 
 const LANGS: { id: Lang; label: string; name: string }[] = [
   { id: 'vi', label: 'VI', name: 'Tiếng Việt' },
@@ -17,7 +20,7 @@ const LANGS: { id: Lang; label: string; name: string }[] = [
 
 export function App() {
   const { lang, s } = useStrings()
-  const { setLang, saveFailed } = useProgress()
+  const { data: { theme }, setLang, saveFailed } = useProgress()
   const route = useRoute()
   const [page, param] = route
   const path = route.join('/')
@@ -26,6 +29,12 @@ export function App() {
     document.documentElement.lang = lang
     document.title = s.appName
   }, [lang, s])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    const ground = getComputedStyle(document.documentElement).getPropertyValue('--ground')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground)
+  }, [theme])
 
   // Phải có { }: Chrome mới trả về Promise từ scrollTo, React sẽ tưởng đó là hàm dọn dẹp.
   useEffect(() => {
@@ -36,11 +45,13 @@ export function App() {
 
   return (
     <div className="app">
+      <Backdrop theme={theme} />
       <header className="topbar">
         <a className="brand" href="#/">
-          <span className="brand-mark" lang="ko" aria-hidden="true">한</span>
-          {s.appName}
+          <Octopus className="brand-mark" />
+          <span>{s.appName}</span>
         </a>
+        <ThemePicker />
         <div className="langs" role="group" aria-label={s.language}>
           {LANGS.map((l) => (
             <button key={l.id} type="button" lang={l.id} aria-label={l.name} title={l.name} aria-pressed={l.id === lang} onClick={() => setLang(l.id)}>

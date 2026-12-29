@@ -2,6 +2,9 @@ import { LESSONS, lettersOf } from '../content/lessons'
 import { LETTERS } from '../content/letters'
 import type { LetterKind } from '../content/types'
 import { useStrings } from '../i18n/useStrings'
+import { LESSON_ICONS } from '../pixel/icons'
+import { Octopus } from '../pixel/Octopus'
+import { Pixel } from '../pixel/Pixel'
 import { useProgress } from '../progress/ProgressContext'
 import { letterStatus } from '../progress/status'
 
@@ -23,7 +26,7 @@ export function Home() {
         <h2>{title}</h2>
         {LESSONS.filter((l) => l.kind === kind).map((lesson) => (
           <article key={lesson.id} className="lesson">
-            <h3>{s.lesson(title, lesson.index)}</h3>
+            <h3><Pixel rows={LESSON_ICONS[lesson.id]!} /> {s.lesson(title, lesson.index)}</h3>
             <ul className="tiles">
               {lettersOf(lesson).map((l) => {
                 const st = status.get(l.id)!
@@ -50,7 +53,10 @@ export function Home() {
     <>
       <section className="intro">
         <h1>{s.homeTitle}</h1>
-        <p>{s.homeLead}</p>
+        <div className="talk">
+          <Octopus mood={known === LETTERS.length ? 'happy' : 'idle'} />
+          <p className="bubble">{s.homeLead}</p>
+        </div>
         <div className="intro-actions">
           <a className="btn" href={`#/learn/${nextLesson.id}`}>{started ? s.resume : s.start}</a>
           <a className="btn ghost" href="#/quiz">{s.quizAll}</a>

@@ -3,6 +3,7 @@ import { ListenButton } from '../components/ListenButton'
 import { lettersOf } from '../content/lessons'
 import type { Lesson } from '../content/types'
 import { useStrings } from '../i18n/useStrings'
+import { Octopus } from '../pixel/Octopus'
 import { useProgress } from '../progress/ProgressContext'
 import { useRoute } from '../router'
 
@@ -46,7 +47,10 @@ export function Learn({ lesson }: { lesson: Lesson }) {
               <dd lang="ko" className="with-listen">{letter.name}{letter.kind === 'consonant' && <ListenButton text={letter.name} />}</dd>
             </div>
           </dl>
-          <p className="hint">{letter.hint[lang]}</p>
+          <div className="talk small">
+            <Octopus />
+            <p className="bubble">{letter.hint[lang]}</p>
+          </div>
           <div className="say">
             <ListenButton text={letter.spoken} label={s.listen} big />
             {letter.kind === 'consonant' && (

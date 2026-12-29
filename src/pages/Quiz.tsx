@@ -4,6 +4,7 @@ import { LESSONS, lettersOf } from '../content/lessons'
 import { LETTERS } from '../content/letters'
 import type { Letter } from '../content/types'
 import { useStrings } from '../i18n/useStrings'
+import { Octopus } from '../pixel/Octopus'
 import { useProgress } from '../progress/ProgressContext'
 import { makeQuiz, QUIZ_LENGTH, type Question, type QuizStyle } from '../quiz/quiz'
 import { canHear, speak, useSpeechStatus } from '../speech/speech'
@@ -179,14 +180,15 @@ function QuestionView(props: {
           )
         })}
       </div>
-      <div className="feedback" aria-live="polite">
+      <div className="feedback talk" aria-live="polite">
+        <Octopus key={picked ? 'answered' : 'waiting'} mood={!picked ? 'idle' : picked.id === letter.id ? 'happy' : 'sad'} />
         {picked && (
-          <>
+          <div className="bubble">
             <p className={picked.id === letter.id ? 'verdict ok' : 'verdict no'}>
               {picked.id === letter.id ? s.right : s.wrong(letter.char, letter.sound[lang])}
             </p>
             <p>{letter.hint[lang]}</p>
-          </>
+          </div>
         )}
       </div>
       {picked && (
@@ -204,7 +206,10 @@ function Result(props: { right: number; total: number; missed: Letter[]; onRetry
   const { right, total, missed, onRetry, onAgain } = props
   return (
     <div className="result">
-      <h1>{s.score(right, total)}</h1>
+      <div className="talk">
+        <Octopus mood={right * 2 >= total ? 'happy' : 'sad'} />
+        <h1>{s.score(right, total)}</h1>
+      </div>
       {missed.length === 0 ? (
         <p>{s.allRight}</p>
       ) : (

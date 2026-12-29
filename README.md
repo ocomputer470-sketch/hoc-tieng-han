@@ -23,6 +23,8 @@ npm test
 | `src/quiz` | Tạo câu hỏi trắc nghiệm |
 | `src/speech` | Giọng đọc của trình duyệt |
 | `src/i18n` | Chữ trên giao diện: Việt, Hàn, Anh |
+| `src/pixel` | Mascot bạch tuộc và các biểu tượng pixel |
+| `src/theme` | Các chủ đề màu và hoa văn nền |
 | `src/pages` | Các màn hình |
 
 Muốn chuyển sang database: viết một bản `ProgressStore` mới rồi thay ở `src/main.tsx`.

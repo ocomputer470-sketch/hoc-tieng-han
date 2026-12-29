@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Lang } from '../content/types'
+import type { Theme } from '../theme/themes'
 import { emptyProgress, type Answer, type ProgressData, type ProgressStore } from './store'
 
 interface ProgressApi {
@@ -7,6 +8,7 @@ interface ProgressApi {
   /** true khi trình duyệt không cho lưu (chế độ ẩn danh, hết chỗ...) */
   saveFailed: boolean
   setLang(lang: Lang): void
+  setTheme(theme: Theme): void
   markSeen(letterId: string): void
   addAnswer(answer: Answer): void
 }
@@ -32,6 +34,7 @@ export function ProgressProvider({ store, children }: { store: ProgressStore; ch
     }
     return {
       setLang: (lang: Lang) => update((d) => ({ ...d, lang }), () => store.setLang(lang)),
+      setTheme: (theme: Theme) => update((d) => ({ ...d, theme }), () => store.setTheme(theme)),
       markSeen: (id: string) =>
         update((d) => (d.seen.includes(id) ? d : { ...d, seen: [...d.seen, id] }), () => store.markSeen(id)),
       addAnswer: (a: Answer) => update((d) => ({ ...d, answers: [...d.answers, a] }), () => store.addAnswer(a)),
