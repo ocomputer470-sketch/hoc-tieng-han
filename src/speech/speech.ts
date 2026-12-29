@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { recordingOf } from './recordings'
 import { rankKoreanVoices } from './voices'
 
 /** ready: có giọng Hàn · missing: máy chưa cài giọng Hàn · unknown: trình duyệt chưa cho biết */
@@ -30,10 +31,24 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', refresh)
 }
 
+// Dùng chung một thẻ audio, để bấm nút khác thì tiếng đang phát dừng lại.
+let player: HTMLAudioElement | undefined
+
 export function speak(text: string) {
-  if (!synth) return
-  if (synth.speaking || synth.pending) synth.cancel()
-  say(synth, text, korean[0])
+  if (synth && (synth.speaking || synth.pending)) synth.cancel()
+  player?.pause()
+  const url = recordingOf(text)
+  if (!url) return speakWithDevice(text)
+  const audio = (player ??= new Audio())
+  audio.src = url
+  audio.play().catch((e: DOMException) => {
+    // AbortError: người dùng đã bấm nút khác. Còn lại (mất mạng...) thì để máy đọc.
+    if (e.name !== 'AbortError') speakWithDevice(text)
+  })
+}
+
+function speakWithDevice(text: string) {
+  if (synth) say(synth, text, korean[0])
 }
 
 function say(engine: SpeechSynthesis, text: string, voice: SpeechSynthesisVoice | undefined) {
@@ -52,6 +67,7 @@ function say(engine: SpeechSynthesis, text: string, voice: SpeechSynthesisVoice 
   engine.speak(current)
 }
 
+/** Máy đọc được chữ đơn. Từ có file ghi sẵn thì luôn nghe được, xem recordingOf. */
 export const canHear = (s: SpeechStatus) => s === 'ready' || s === 'unknown'
 
 export function useSpeechStatus(): SpeechStatus {
