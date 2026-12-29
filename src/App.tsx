@@ -1,0 +1,65 @@
+import { useEffect } from 'react'
+import { SpeechNotice } from './components/SpeechNotice'
+import { LESSONS } from './content/lessons'
+import type { Lang } from './content/types'
+import { useStrings } from './i18n/useStrings'
+import { Home } from './pages/Home'
+import { Learn } from './pages/Learn'
+import { Quiz } from './pages/Quiz'
+import { useProgress } from './progress/ProgressContext'
+import { useRoute } from './router'
+
+const LANGS: { id: Lang; label: string; name: string }[] = [
+  { id: 'vi', label: 'VI', name: 'Tiếng Việt' },
+  { id: 'ko', label: '한', name: '한국어' },
+  { id: 'en', label: 'EN', name: 'English' },
+]
+
+export function App() {
+  const { lang, s } = useStrings()
+  const { setLang, saveFailed } = useProgress()
+  const route = useRoute()
+  const [page, param] = route
+  const path = route.join('/')
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = s.appName
+  }, [lang, s])
+
+  // Phải có { }: Chrome mới trả về Promise từ scrollTo, React sẽ tưởng đó là hàm dọn dẹp.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [path])
+
+  const lesson = LESSONS.find((l) => l.id === param)
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <a className="brand" href="#/">
+          <span className="brand-mark" lang="ko" aria-hidden="true">한</span>
+          {s.appName}
+        </a>
+        <div className="langs" role="group" aria-label={s.language}>
+          {LANGS.map((l) => (
+            <button key={l.id} type="button" lang={l.id} aria-label={l.name} title={l.name} aria-pressed={l.id === lang} onClick={() => setLang(l.id)}>
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </header>
+      <SpeechNotice />
+      {saveFailed && <p className="notice" role="status">{s.saveFailed}</p>}
+      <main>
+        {page === 'learn' && lesson ? (
+          <Learn key={lesson.id} lesson={lesson} />
+        ) : page === 'quiz' ? (
+          <Quiz key={param ?? 'all'} initialScope={param} />
+        ) : (
+          <Home />
+        )}
+      </main>
+    </div>
+  )
+}
