@@ -1,0 +1,180 @@
+[
+ {
+  "text": "어머니",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 1.06,
+    "heard": "어머니.",
+    "margin": 5.29
+   },
+   {
+    "take": 2,
+    "seconds": 0.96,
+    "heard": "어머니",
+    "margin": 6.72
+   },
+   {
+    "take": 3,
+    "seconds": 0.9,
+    "heard": "어머니",
+    "margin": 6.41
+   }
+  ],
+  "take": 2,
+  "margin": 6.72
+ },
+ {
+  "text": "우유",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 1.77
+   },
+   {
+    "take": 2,
+    "seconds": 0.73,
+    "heard": "우유",
+    "margin": 5.6
+   },
+   {
+    "take": 3,
+    "seconds": 0.7,
+    "heard": "우유",
+    "margin": 9.01
+   },
+   {
+    "take": 4,
+    "seconds": 0.55,
+    "heard": "우유",
+    "margin": 9.97
+   }
+  ],
+  "take": 4,
+  "margin": 9.97
+ },
+ {
+  "text": "고기",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 0.58,
+    "heard": "고기",
+    "margin": 9.34
+   },
+   {
+    "take": 2,
+    "seconds": 0.64,
+    "heard": "고기",
+    "margin": 9.6
+   },
+   {
+    "take": 3,
+    "seconds": 0.5,
+    "heard": "고기",
+    "margin": 8.49
+   }
+  ],
+  "take": 2,
+  "margin": 9.6
+ },
+ {
+  "text": "모자",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 1.96
+   },
+   {
+    "take": 2,
+    "seconds": 0.58,
+    "heard": "모자",
+    "margin": 6.83
+   },
+   {
+    "take": 3,
+    "seconds": 0.79,
+    "heard": "모자",
+    "margin": 7.59
+   },
+   {
+    "take": 4,
+    "seconds": 0.47,
+    "heard": "모자",
+    "margin": 7.39
+   }
+  ],
+  "take": 3,
+  "margin": 7.59
+ },
+ {
+  "text": "지도",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 0.75,
+    "heard": "지도",
+    "margin": 9.98
+   },
+   {
+    "take": 2,
+    "seconds": 0.7,
+    "heard": "지동",
+    "margin": 7.66
+   },
+   {
+    "take": 3,
+    "seconds": 0.34
+   },
+   {
+    "take": 4,
+    "seconds": 0.58,
+    "heard": "지도",
+    "margin": 12.31
+   },
+   {
+    "take": 5,
+    "seconds": 0.58,
+    "heard": "지도",
+    "margin": 8.03
+   }
+  ],
+  "take": 4,
+  "margin": 12.31
+ },
+ {
+  "text": "피자",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 2.76
+   },
+   {
+    "take": 2,
+    "seconds": 0.66,
+    "heard": "피자.",
+    "margin": 8.88
+   },
+   {
+    "take": 3,
+    "seconds": 0.47,
+    "heard": "피자",
+    "margin": 11.44
+   },
+   {
+    "take": 4,
+    "seconds": 0.55,
+    "heard": "피자",
+    "margin": 11.8
+   }
+  ],
+  "take": 4,
+  "margin": 11.8
+ }
+]

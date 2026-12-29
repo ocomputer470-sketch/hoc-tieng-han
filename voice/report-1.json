@@ -1,0 +1,178 @@
+[
+ {
+  "text": "야구",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 0.98,
+    "heard": "야구.",
+    "margin": 7.73
+   },
+   {
+    "take": 2,
+    "seconds": 0.73,
+    "heard": "야구",
+    "margin": 6.86
+   },
+   {
+    "take": 3,
+    "seconds": 0.74,
+    "heard": "야구.",
+    "margin": 8.43
+   }
+  ],
+  "take": 3,
+  "margin": 8.43
+ },
+ {
+  "text": "요리",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 0.42,
+    "heard": "요리",
+    "margin": 7.46
+   },
+   {
+    "take": 2,
+    "seconds": 0.42,
+    "heard": "요리",
+    "margin": 6.87
+   },
+   {
+    "take": 3,
+    "seconds": 0.73,
+    "heard": "요리",
+    "margin": 11.16
+   }
+  ],
+  "take": 3,
+  "margin": 11.16
+ },
+ {
+  "text": "기차",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 0.6,
+    "heard": "기첩",
+    "margin": 10.96
+   },
+   {
+    "take": 2,
+    "seconds": 0.49,
+    "heard": "기차",
+    "margin": 9.65
+   },
+   {
+    "take": 3,
+    "seconds": 0.58,
+    "heard": "기처",
+    "margin": 10.11
+   },
+   {
+    "take": 4,
+    "seconds": 0.55,
+    "heard": "기차",
+    "margin": 10.65
+   },
+   {
+    "take": 5,
+    "seconds": 0.5,
+    "heard": "기차",
+    "margin": 11.87
+   }
+  ],
+  "take": 5,
+  "margin": 11.87
+ },
+ {
+  "text": "라면",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 2.09
+   },
+   {
+    "take": 2,
+    "seconds": 1.3,
+    "heard": "라면.",
+    "margin": 10.19
+   },
+   {
+    "take": 3,
+    "seconds": 0.66,
+    "heard": "라면",
+    "margin": 9.26
+   },
+   {
+    "take": 4,
+    "seconds": 0.53,
+    "heard": "라면",
+    "margin": 10.46
+   }
+  ],
+  "take": 4,
+  "margin": 10.46
+ },
+ {
+  "text": "아파트",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 1.02,
+    "heard": "아파트.",
+    "margin": 9.62
+   },
+   {
+    "take": 2,
+    "seconds": 1.15,
+    "heard": "아파트.",
+    "margin": 11.4
+   },
+   {
+    "take": 3,
+    "seconds": 0.7,
+    "heard": "아파트",
+    "margin": 13.89
+   }
+  ],
+  "take": 3,
+  "margin": 13.89
+ },
+ {
+  "text": "토마토",
+  "ok": true,
+  "tries": [
+   {
+    "take": 1,
+    "seconds": 2.05
+   },
+   {
+    "take": 2,
+    "seconds": 0.74,
+    "heard": "토마토",
+    "margin": 12.8
+   },
+   {
+    "take": 3,
+    "seconds": 0.74,
+    "heard": "토마토",
+    "margin": 11.6
+   },
+   {
+    "take": 4,
+    "seconds": 0.66,
+    "heard": "토마토.",
+    "margin": 9.79
+   }
+  ],
+  "take": 2,
+  "margin": 12.8
+ }
+]
