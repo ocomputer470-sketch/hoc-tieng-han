@@ -28,7 +28,7 @@ export function ThemePicker() {
               <label key={id} data-theme={id}>
                 <input type="radio" name="theme" checked={id === data.theme} onChange={() => setTheme(id)} />
                 <span className="theme-card">
-                  <Octopus mood={id === data.theme ? 'happy' : 'idle'} />
+                  <Octopus theme={id} mood={id === data.theme ? 'happy' : 'idle'} />
                   <span className="theme-name"><Pixel rows={MOTIFS[id][0]!} /> {s.themes[id]}</span>
                 </span>
               </label>

@@ -10,7 +10,7 @@
   --consonant: #8ad9ee; --consonant-soft: #264956; --primary: #8ad9ee; --primary-soft: #264956;
   --on-accent: #191613; --bubble: #fff6e6; --good: #97e58f; --good-soft: #274a2c;
   --bad: #ffa09a; --bad-soft: #5c2a2b; --oct-edge: #a8405f; --oct-body: #ff9db5;
-  --oct-light: #ffd3de; --oct-shade: #e87996; --oct-cheek: #ff6f91;
+  --oct-light: #ffd3de; --oct-shade: #e87996; --oct-cheek: #ff6f91; --oct-mouth: #8c2f4e;
 }
 
 /* Biển đêm */
@@ -22,7 +22,7 @@
   --consonant: #7fe0e6; --consonant-soft: #1d5468; --primary: #7fe0e6; --primary-soft: #1d5468;
   --on-accent: #0a1730; --bubble: #eef6ff; --good: #97e58f; --good-soft: #274a2c;
   --bad: #ffa09a; --bad-soft: #5c2a2b; --oct-edge: #6a4bb0; --oct-body: #b79bf5;
-  --oct-light: #dccfff; --oct-shade: #9a7be0; --oct-cheek: #ff8fc0;
+  --oct-light: #dccfff; --oct-shade: #9a7be0; --oct-cheek: #ff8fc0; --oct-mouth: #8c2f4e;
 }
 
 /* Hồng kem */
@@ -33,8 +33,8 @@
   --dark: #8f4a5f; --rule: #efc4cd; --vowel: #a8400c; --vowel-soft: #ffe0c7;
   --consonant: #7440ad; --consonant-soft: #ecdcfb; --primary: #b8265a; --primary-soft: #ffd3e0;
   --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
-  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #c4557a; --oct-body: #ffa9c2;
-  --oct-light: #ffdfe8; --oct-shade: #f084a5; --oct-cheek: #ff5f8a;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #2f6fa8; --oct-body: #7cc6f7;
+  --oct-light: #cdebff; --oct-shade: #58a5dd; --oct-cheek: #ff8fb0; --oct-mouth: #8c2f4e;
 }
 
 /* Xanh mint */
@@ -45,8 +45,8 @@
   --dark: #2f6b5b; --rule: #c2e2d5; --vowel: #a5430a; --vowel-soft: #ffe3c9;
   --consonant: #0f626b; --consonant-soft: #cdeef0; --primary: #12694f; --primary-soft: #c5efdc;
   --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
-  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #2b7d69; --oct-body: #7fdcc0;
-  --oct-light: #c9f6e8; --oct-shade: #5cc2a5; --oct-cheek: #ff9fb0;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #14614f; --oct-body: #35b596;
+  --oct-light: #93e3cd; --oct-shade: #239277; --oct-cheek: #ff9fb0; --oct-mouth: #8c2f4e;
 }
 
 /* Vàng kem vanilla */
@@ -57,8 +57,8 @@
   --dark: #8a6a35; --rule: #ecd9a4; --vowel: #a54606; --vowel-soft: #ffe2bd;
   --consonant: #256083; --consonant-soft: #d6ecf7; --primary: #7d5200; --primary-soft: #ffe9ae;
   --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
-  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #a9793a; --oct-body: #ffe6a6;
-  --oct-light: #fffbe6; --oct-shade: #f0c877; --oct-cheek: #ffab91;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #4a291b; --oct-body: #a56f4b;
+  --oct-light: #cfa07c; --oct-shade: #855334; --oct-cheek: #e8907c; --oct-mouth: #4a1f1f;
 }
 
 /* Ong mật */
@@ -70,7 +70,7 @@
   --consonant: #1f4a72; --consonant-soft: #d5e6f2; --primary: #2b1c06; --primary-soft: #ffdf7a;
   --on-accent: #ffe07a; --bubble: #fffdf4; --good: #1c6b33; --good-soft: #d3f0d3;
   --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #3a2508; --oct-body: #ffd83f;
-  --oct-light: #fff3b0; --oct-shade: #6b4512; --oct-cheek: #ff8f5a;
+  --oct-light: #fff3b0; --oct-shade: #e6ae1c; --oct-cheek: #ff8f5a; --oct-mouth: #8c2f4e;
 }
 
 /* Trái cây */
@@ -81,8 +81,8 @@
   --dark: #7b3b4d; --rule: #f1d5c4; --vowel: #bd1f3e; --vowel-soft: #ffd9dd;
   --consonant: #3b6511; --consonant-soft: #e1f2c4; --primary: #6b3fa0; --primary-soft: #e8daf8;
   --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
-  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #b4510f; --oct-body: #ffab4d;
-  --oct-light: #ffdf9f; --oct-shade: #f08a2c; --oct-cheek: #ff6b6b;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #5b3820; --oct-body: #bd8a5a;
+  --oct-light: #dcb48a; --oct-shade: #966539; --oct-cheek: #ee9478; --oct-mouth: #4a1f1f;
 }
 
 /* Trái cây: mỗi bài một màu */
