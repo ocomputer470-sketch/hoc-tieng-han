@@ -8,3 +8,7 @@ test('chữ đơn và tên chữ luôn để máy đọc, vì giọng ghi sẵn 
     expect(recordingOf(l.name)).toBeUndefined()
   }
 })
+
+test('từ ví dụ có file ghi sẵn', () => {
+  expect(recordingOf('커피')).toBeTruthy()
+})

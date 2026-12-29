@@ -21,7 +21,8 @@ npm test
 | `src/content` | Dữ liệu chữ và bài học. ID của chữ là cố định, không đổi |
 | `src/progress` | Lưu tiến độ. `store.ts` là lớp trung gian, `browserStore.ts` lưu trên trình duyệt |
 | `src/quiz` | Tạo câu hỏi trắc nghiệm |
-| `src/speech` | Giọng đọc của trình duyệt |
+| `src/speech` | Giọng đọc: từ có file trong `src/audio` thì phát file, còn lại để trình duyệt đọc |
+| `tools/voice` | Tạo file giọng đọc bằng Qwen3-TTS (Apache 2.0, giọng Sohee) trên GitHub Actions |
 | `src/i18n` | Chữ trên giao diện: Việt, Hàn, Anh |
 | `src/pixel` | Mascot bạch tuộc và các biểu tượng pixel |
 | `src/theme` | Các chủ đề màu và hoa văn nền |

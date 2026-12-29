@@ -1,11 +1,11 @@
 name: Tạo file giọng đọc
 
-# Chỉ chạy khi đổi danh sách từ hoặc cách tạo giọng. Kết quả nằm ở nhánh voice-files, chưa đụng vào web.
+# Chỉ chạy khi đổi danh sách từ. Kết quả nằm ở nhánh voice-files, chưa đụng vào web.
 on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: [tools/voice/**, .github/workflows/voice.yml]
+    paths: [tools/voice/texts.json]
 
 permissions:
   contents: read

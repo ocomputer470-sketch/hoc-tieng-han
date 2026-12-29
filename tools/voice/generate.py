@@ -71,8 +71,11 @@ for text in words[SHARD::SHARDS]:
             good.append((margin, take, wav, sr))
         if len(good) >= ENOUGH:
             break
-    entry = {"text": text, "ok": bool(good), "tries": tries}
-    if good:
+    # Từ mà mô hình hay đọc trật thì bỏ luôn, kể cả khi có bản nghe đúng: để máy đọc cho chắc.
+    heard_takes = sum("heard" in t for t in tries)
+    ok = bool(good) and len(good) * 2 >= heard_takes
+    entry = {"text": text, "ok": ok, "tries": tries}
+    if ok:
         margin, take, wav, sr = max(good, key=lambda g: g[0])
         entry |= {"take": take, "margin": margin}
         name = "-".join(f"{ord(c):x}" for c in text)
