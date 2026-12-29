@@ -1,7 +1,7 @@
-"""Tạo file giọng đọc cho mọi mục trong texts.json. Chạy trên GitHub Actions (xem voice.yml).
+"""Tạo file giọng đọc cho các từ trong texts.json. Chạy trên GitHub Actions (xem voice.yml).
 
-Giọng: Sohee, mô hình Qwen3-TTS 1.7B (Apache 2.0). Mô hình đôi khi đọc sai chữ đơn, nên mỗi
-mục được đọc nhiều lần, Whisper nghe lại từng bản, và chỉ giữ bản được nhận ra đúng rõ nhất.
+Giọng: Sohee, mô hình Qwen3-TTS 1.7B (Apache 2.0). Mỗi từ được đọc nhiều lần, Whisper nghe
+lại từng bản, và chỉ giữ bản chép ra đúng từ đó. Không dùng cho chữ đơn: mô hình hay đọc sai.
 Dùng: python generate.py <phần> <tổng số phần> <thư mục ra>
 """
 import json
@@ -20,11 +20,10 @@ from transformers import WhisperForConditionalGeneration, WhisperProcessor
 SHARD, SHARDS, OUT = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
 STYLE = "한국어 선생님처럼 따뜻한 목소리로 천천히 또박또박 읽어 주세요."
 MAX_TAKES, ENOUGH = 10, 3
-SECONDS = {"syllable": (0.25, 1.1), "name": (0.35, 1.4), "word": (0.4, 1.6)}
+SECONDS = (0.4, 1.6)
 ASR = "openai/whisper-large-v3-turbo"
 
-groups = json.loads((Path(__file__).parent / "texts.json").read_text())
-jobs = [(g, t) for g, texts in groups.items() for t in texts][SHARD::SHARDS]
+words = json.loads((Path(__file__).parent / "texts.json").read_text())
 OUT.mkdir(parents=True, exist_ok=True)
 
 tts = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", device_map="cpu", dtype=torch.bfloat16)
@@ -51,9 +50,9 @@ def listen(wav, sr, candidates):
 
 
 report = []
-for group, text in jobs:
+for text in words[SHARD::SHARDS]:
     good, tries = [], []
-    lo, hi = SECONDS[group]
+    lo, hi = SECONDS
     for take in range(1, MAX_TAKES + 1):
         torch.manual_seed(take)
         # 12 token cho mỗi giây; chặn sớm các lần đọc lan man.
@@ -64,18 +63,18 @@ for group, text in jobs:
         if not lo <= seconds <= hi:
             tries.append({"take": take, "seconds": seconds})
             continue
-        heard, scores = listen(wav, sr, groups[group])
+        heard, scores = listen(wav, sr, words)
         margin = round(scores[text] - max(v for k, v in scores.items() if k != text), 2)
         exact = re.sub(r"[^가-힣]", "", heard) == text
         tries.append({"take": take, "seconds": seconds, "heard": heard, "margin": margin})
-        if margin > 0 and (exact or group != "word"):
-            good.append((exact, margin, take, wav, sr))
+        if margin > 0 and exact:
+            good.append((margin, take, wav, sr))
         if len(good) >= ENOUGH:
             break
-    entry = {"group": group, "text": text, "ok": bool(good), "tries": tries}
+    entry = {"text": text, "ok": bool(good), "tries": tries}
     if good:
-        exact, margin, take, wav, sr = max(good, key=lambda g: g[:2])
-        entry |= {"take": take, "exact": exact, "margin": margin}
+        margin, take, wav, sr = max(good, key=lambda g: g[0])
+        entry |= {"take": take, "margin": margin}
         name = "-".join(f"{ord(c):x}" for c in text)
         sf.write(OUT / "tmp.wav", wav, sr)
         subprocess.run(
