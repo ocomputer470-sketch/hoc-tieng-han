@@ -6,7 +6,7 @@ const COLORS: Record<string, string> = {
   E: '#3b1a2b', W: '#ffffff', R: '#ff5c7a', T: '#8fe3ff',
   y: '#ffd84d', o: '#f08a24', r: '#e4573d', d: '#8f2f28', b: '#4bb4e6', n: '#2572a8',
   g: '#7ed37a', v: '#c79bf2', k: '#7a52b3', w: '#fff3d9', s: '#d9b48a',
-  f: '#3f8f4d', j: '#f0b400', z: '#cf6612', G: '#6fb3cc', A: 'rgb(196 232 244 / .8)',
+  f: '#3f8f4d', j: '#f0b400', z: '#cf6612', c: '#e3a355', x: '#bd7730', u: '#7a4518',
 }
 
 /** Vẽ hình từ các dòng ký tự, mỗi ký tự là một ô màu. */

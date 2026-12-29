@@ -57,8 +57,8 @@
   --dark: #8a6a35; --rule: #ecd9a4; --vowel: #a54606; --vowel-soft: #ffe2bd;
   --consonant: #256083; --consonant-soft: #d6ecf7; --primary: #7d5200; --primary-soft: #ffe9ae;
   --on-accent: #ffffff; --bubble: #ffffff; --good: #1c6b33; --good-soft: #d3f0d3;
-  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #4a291b; --oct-body: #a56f4b;
-  --oct-light: #cfa07c; --oct-shade: #855334; --oct-cheek: #e8907c; --oct-mouth: #4a1f1f;
+  --bad: #a3233a; --bad-soft: #fbdcdf; --oct-edge: #7a4a22; --oct-body: #ffe596;
+  --oct-light: #fffbe8; --oct-shade: #efbf62; --oct-cheek: #ff9a86; --oct-mouth: #8c2f4e;
 }
 
 /* Ong mật */

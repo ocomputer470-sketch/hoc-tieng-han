@@ -8,9 +8,11 @@ interface Layer {
 }
 
 interface Costume {
+  /** Nằm sau lưng bạch tuộc, như ốc quế */
+  seat?: Layer
   /** Nằm dưới nét mặt, như sọc ong */
   skin?: Layer
-  /** Nằm trên cùng, như mũ hay bát */
+  /** Nằm trên cùng, như mũ */
   props?: Layer[]
 }
 
@@ -86,38 +88,37 @@ export const COSTUMES: Partial<Record<Theme, Costume>> = {
       ],
     }],
   },
-  // Lá bạc hà và bát kem thủy tinh
+  // Ngồi trên ốc quế, đầu có lá bạc hà. Ốc quế ở phía sau để không che xúc tu.
   vanilla: {
-    props: [
-      {
-        x: 0,
-        y: -4,
-        rows: [
-          '....ff........ff....',
-          '....fggf....fggf....',
-          '.....fgggffgggf.....',
-          '......ffggggff......',
-          '.........ff.........',
-        ],
-      },
-      {
-        x: -3,
-        y: 11,
-        rows: [
-          '....WW.......',
-          '..WWWWWW..WWW',
-          '.WWWWWWWWWWWW',
-          'GGGGGGGGGGGGG',
-          'GAWAAAAAAAAAA',
-          'GAWAAAAAAAAAA',
-          '.GAAAAAAAAAAA',
-          '..GAAAAAAAAAA',
-          '...GGAAAAAAAA',
-          '.....GGGGGGGG',
-          '...........GG',
-          '.......GGGGGG',
-        ].map(mirror),
-      },
-    ],
+    seat: {
+      x: 0,
+      y: 13,
+      rows: [
+        '..uccccccc',
+        '..uccccccc',
+        '..uccccccc',
+        '...uuuuuuu',
+        '....uxcccx',
+        '....ucxcxc',
+        '.....ucxcc',
+        '.....uxcxc',
+        '......uccx',
+        '......ucxc',
+        '.......uxc',
+        '........uc',
+        '.........u',
+      ].map(mirror),
+    },
+    props: [{
+      x: 0,
+      y: -4,
+      rows: [
+        '....ff........ff....',
+        '....fggf....fggf....',
+        '.....fgggffgggf.....',
+        '......ffggggff......',
+        '.........ff.........',
+      ],
+    }],
   },
 }

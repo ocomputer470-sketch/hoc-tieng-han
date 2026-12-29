@@ -57,17 +57,18 @@ const FACES: Record<Mood, string[]> = {
 
 /**
  * Mascot của web. Thêm tâm trạng mới bằng cách thêm một khuôn mặt vào FACES.
- * Mỗi ô luôn rộng bằng --px, nên đội mũ hay ngồi bát thì thân vẫn giữ nguyên cỡ.
+ * Mỗi ô luôn rộng bằng --px, nên đội mũ hay ngồi ốc quế thì thân vẫn giữ nguyên cỡ.
  */
 export function Octopus({ mood = 'idle', theme, className = '' }: { mood?: Mood; theme?: Theme; className?: string }) {
   const { data } = useProgress()
-  const { skin, props = [] } = COSTUMES[theme ?? data.theme] ?? {}
-  const boxes = [{ x: 0, y: 0, rows: BODY }, ...props]
-  const left = Math.min(...boxes.map((b) => b.x))
-  const top = Math.min(...boxes.map((b) => b.y))
-  const width = Math.max(...boxes.map((b) => b.x + b.rows[0]!.length)) - left
-  const height = Math.max(...boxes.map((b) => b.y + b.rows.length)) - top
-  const layers = [boxes[0]!, ...(skin ? [skin] : []), { x: 0, y: 0, rows: FACES[mood] }, ...props]
+  const { seat, skin, props = [] } = COSTUMES[theme ?? data.theme] ?? {}
+  const body = { x: 0, y: 0, rows: BODY }
+  const face = { x: 0, y: 0, rows: FACES[mood] }
+  const layers = [seat, body, skin, face, ...props].filter((l) => l !== undefined)
+  const left = Math.min(...layers.map((b) => b.x))
+  const top = Math.min(...layers.map((b) => b.y))
+  const width = Math.max(...layers.map((b) => b.x + b.rows[0]!.length)) - left
+  const height = Math.max(...layers.map((b) => b.y + b.rows.length)) - top
   return (
     <svg
       className={`octopus ${mood} ${className}`}
