@@ -6,14 +6,18 @@ import { LESSON_ICONS } from '../pixel/icons'
 import { Octopus } from '../pixel/Octopus'
 import { Pixel } from '../pixel/Pixel'
 import { useProgress } from '../progress/ProgressContext'
-import { letterStatus } from '../progress/status'
+import { canType, canWrite, letterStatus } from '../progress/status'
+import { useTool } from './useTool'
 
 export function Home() {
   const { s } = useStrings()
   const { data } = useProgress()
+  const { tool } = useTool()
   const status = new Map(LETTERS.map((l) => [l.id, letterStatus(data, l.id)]))
   const known = LETTERS.filter((l) => status.get(l.id) === 'known').length
   const started = LETTERS.some((l) => status.get(l.id) !== 'new')
+  const written = LETTERS.filter((l) => canWrite(data, l.id)).length
+  const typed = LETTERS.filter((l) => canType(data, l.id)).length
   const nextLesson =
     LESSONS.find((l) => l.letterIds.some((id) => status.get(id) === 'new')) ??
     LESSONS.find((l) => l.letterIds.some((id) => status.get(id) !== 'known')) ??
@@ -41,6 +45,7 @@ export function Home() {
             </ul>
             <div className="lesson-actions">
               <a className="btn small" href={`#/learn/${lesson.id}`}>{s.study}</a>
+              <a className="btn small ghost" href={`#/write/${lesson.id}`}>{tool === 'type' ? s.typing : s.write}</a>
               <a className="btn small ghost" href={`#/quiz/${lesson.id}`}>{s.quiz}</a>
             </div>
           </article>
@@ -63,6 +68,8 @@ export function Home() {
         </div>
         <p className="count">{s.known(known, LETTERS.length)}</p>
         <progress value={known} max={LETTERS.length} aria-label={s.known(known, LETTERS.length)} />
+        {written > 0 && <p className="count written">{s.written(written, LETTERS.length)}</p>}
+        {typed > 0 && <p className="count written">{s.typedCount(typed, LETTERS.length)}</p>}
       </section>
       <div className="columns">
         {column('vowel')}

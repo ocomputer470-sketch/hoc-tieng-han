@@ -18,8 +18,10 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
     return {
       lang: saved?.lang === 'ko' || saved?.lang === 'en' ? saved.lang : base.lang,
       theme: isTheme(saved?.theme) ? saved.theme : base.theme,
+      tool: saved?.tool === 'type' || saved?.tool === 'hand' ? saved.tool : base.tool,
       seen: Array.isArray(saved?.seen) ? saved.seen : base.seen,
       answers: Array.isArray(saved?.answers) ? saved.answers : base.answers,
+      writings: Array.isArray(saved?.writings) ? saved.writings : base.writings,
     }
   }
 
@@ -38,11 +40,17 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
     async setTheme(theme) {
       change((d) => ({ ...d, theme }))
     },
+    async setTool(tool) {
+      change((d) => ({ ...d, tool }))
+    },
     async markSeen(id) {
       change((d) => (d.seen.includes(id) ? d : { ...d, seen: [...d.seen, id] }))
     },
     async addAnswer(answer) {
       change((d) => ({ ...d, answers: [...d.answers, answer] }))
+    },
+    async addWriting(writing) {
+      change((d) => ({ ...d, writings: [...d.writings, writing] }))
     },
   }
 }

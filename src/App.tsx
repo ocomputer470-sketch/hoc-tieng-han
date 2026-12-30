@@ -6,6 +6,7 @@ import { useStrings } from './i18n/useStrings'
 import { Home } from './pages/Home'
 import { Learn } from './pages/Learn'
 import { Quiz } from './pages/Quiz'
+import { Write } from './pages/Write'
 import { Octopus } from './pixel/Octopus'
 import { useProgress } from './progress/ProgressContext'
 import { useRoute } from './router'
@@ -65,6 +66,8 @@ export function App() {
       <main>
         {page === 'learn' && lesson ? (
           <Learn key={lesson.id} lesson={lesson} />
+        ) : page === 'write' && lesson ? (
+          <Write key={lesson.id} lesson={lesson} />
         ) : page === 'quiz' ? (
           <Quiz key={param ?? 'all'} initialScope={param} />
         ) : (
