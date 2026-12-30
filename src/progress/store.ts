@@ -1,4 +1,5 @@
 import type { Lang } from '../content/types'
+import type { WriteMode } from '../writing/grade'
 import { DEFAULT_THEME, type Theme } from '../theme/themes'
 
 export type QuizMode = 'look' | 'listen'
@@ -12,6 +13,15 @@ export interface Answer {
   at: string
 }
 
+/** Một lần viết xong cả chữ */
+export interface Writing {
+  letterId: string
+  mode: WriteMode
+  /** Số nét phải viết lại */
+  misses: number
+  at: string
+}
+
 export interface ProgressData {
   lang: Lang
   theme: Theme
@@ -19,6 +29,8 @@ export interface ProgressData {
   seen: string[]
   /** Toàn bộ lịch sử trả lời, để sau này làm phần ôn thông minh */
   answers: Answer[]
+  /** Lịch sử tập viết */
+  writings: Writing[]
 }
 
 /**
@@ -31,6 +43,7 @@ export interface ProgressStore {
   setTheme(theme: Theme): Promise<void>
   markSeen(letterId: string): Promise<void>
   addAnswer(answer: Answer): Promise<void>
+  addWriting(writing: Writing): Promise<void>
 }
 
-export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, seen: [], answers: [] })
+export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, seen: [], answers: [], writings: [] })

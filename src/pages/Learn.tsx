@@ -38,6 +38,7 @@ export function Learn({ lesson }: { lesson: Lesson }) {
       <article className="card">
         <div className="card-letter">
           <span className="glyph" lang="ko">{letter.char}</span>
+          <a className="btn small" href={`#/write/${lesson.id}/${letter.id}`}>{s.writeThis}</a>
         </div>
         <div className="card-body">
           <dl>

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Lang } from '../content/types'
 import type { Theme } from '../theme/themes'
-import { emptyProgress, type Answer, type ProgressData, type ProgressStore } from './store'
+import { emptyProgress, type Answer, type ProgressData, type ProgressStore, type Writing } from './store'
 
 interface ProgressApi {
   data: ProgressData
@@ -11,6 +11,7 @@ interface ProgressApi {
   setTheme(theme: Theme): void
   markSeen(letterId: string): void
   addAnswer(answer: Answer): void
+  addWriting(writing: Writing): void
 }
 
 const Ctx = createContext<ProgressApi | null>(null)
@@ -38,6 +39,7 @@ export function ProgressProvider({ store, children }: { store: ProgressStore; ch
       markSeen: (id: string) =>
         update((d) => (d.seen.includes(id) ? d : { ...d, seen: [...d.seen, id] }), () => store.markSeen(id)),
       addAnswer: (a: Answer) => update((d) => ({ ...d, answers: [...d.answers, a] }), () => store.addAnswer(a)),
+      addWriting: (w: Writing) => update((d) => ({ ...d, writings: [...d.writings, w] }), () => store.addWriting(w)),
     }
   }, [store])
 

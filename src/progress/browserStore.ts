@@ -20,6 +20,7 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
       theme: isTheme(saved?.theme) ? saved.theme : base.theme,
       seen: Array.isArray(saved?.seen) ? saved.seen : base.seen,
       answers: Array.isArray(saved?.answers) ? saved.answers : base.answers,
+      writings: Array.isArray(saved?.writings) ? saved.writings : base.writings,
     }
   }
 
@@ -43,6 +44,9 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
     },
     async addAnswer(answer) {
       change((d) => ({ ...d, answers: [...d.answers, answer] }))
+    },
+    async addWriting(writing) {
+      change((d) => ({ ...d, writings: [...d.writings, writing] }))
     },
   }
 }

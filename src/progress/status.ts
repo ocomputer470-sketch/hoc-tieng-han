@@ -11,3 +11,7 @@ export function letterStatus(data: ProgressData, letterId: string): LetterStatus
   if (recent.length === KNOWN_STREAK && recent.every((a) => a.correct)) return 'known'
   return answers.length > 0 || data.seen.includes(letterId) ? 'learning' : 'new'
 }
+
+/** Tự viết trọn chữ mà không sai nét nào, ít nhất một lần. */
+export const canWrite = (data: ProgressData, letterId: string) =>
+  data.writings.some((w) => w.letterId === letterId && w.mode === 'free' && w.misses === 0)
