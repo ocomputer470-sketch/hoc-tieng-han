@@ -15,3 +15,7 @@ export function letterStatus(data: ProgressData, letterId: string): LetterStatus
 /** Tự viết trọn chữ mà không sai nét nào, ít nhất một lần. */
 export const canWrite = (data: ProgressData, letterId: string) =>
   data.writings.some((w) => w.letterId === letterId && w.mode === 'free' && w.misses === 0)
+
+/** Tự gõ không nhìn gợi ý mà không sai phím nào, ít nhất một lần. */
+export const canType = (data: ProgressData, letterId: string) =>
+  data.writings.some((w) => w.letterId === letterId && w.mode === 'type-free' && w.misses === 0)

@@ -6,10 +6,12 @@ import { useStrings } from '../i18n/useStrings'
 import { Octopus } from '../pixel/Octopus'
 import { useProgress } from '../progress/ProgressContext'
 import { useRoute } from '../router'
+import { useTool } from './useTool'
 
 export function Learn({ lesson }: { lesson: Lesson }) {
   const { lang, s } = useStrings()
   const { markSeen } = useProgress()
+  const { tool } = useTool()
   const letters = lettersOf(lesson)
   const letterId = useRoute()[2]
   const index = Math.max(0, letters.findIndex((l) => l.id === letterId))
@@ -38,7 +40,7 @@ export function Learn({ lesson }: { lesson: Lesson }) {
       <article className="card">
         <div className="card-letter">
           <span className="glyph" lang="ko">{letter.char}</span>
-          <a className="btn small" href={`#/write/${lesson.id}/${letter.id}`}>{s.writeThis}</a>
+          <a className="btn small" href={`#/write/${lesson.id}/${letter.id}`}>{tool === 'type' ? s.typeThis : s.writeThis}</a>
         </div>
         <div className="card-body">
           <dl>

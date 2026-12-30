@@ -63,6 +63,8 @@ export function WritingPad(props: {
       viewBox="0 0 100 100"
       role="img"
       aria-label={label}
+      // Không cho trình duyệt bôi đen hay kéo thả chữ, vì như vậy nét đang vẽ bị hủy.
+      onMouseDown={(e) => e.preventDefault()}
       onPointerDown={(e) => {
         // Chỉ theo một ngón tay, bỏ qua lòng bàn tay chạm vào sau.
         if (locked || pointer.current !== null || e.button !== 0) return
@@ -79,6 +81,10 @@ export function WritingPad(props: {
         const stroke = [...points.current, at(e)]
         clear()
         onStroke(stroke)
+      }}
+      onLostPointerCapture={(e) => {
+        // Khung bị ẩn khi đang vẽ dở (đổi sang gõ phím) thì bỏ nét đó, lần sau vẫn vẽ được.
+        if (e.pointerId === pointer.current) clear()
       }}
       onPointerCancel={(e) => {
         if (e.pointerId === pointer.current) clear()
