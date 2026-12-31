@@ -119,6 +119,21 @@ const vi = {
   ],
   noSpeech: 'Trình duyệt này không hỗ trợ đọc thành tiếng. Hãy mở web bằng Chrome hoặc Safari, không mở trong Zalo hay Facebook.',
   saveFailed: 'Trình duyệt không cho lưu, nên tiến độ sẽ mất khi đóng trang. Hãy thử tắt chế độ ẩn danh.',
+  syncInvite: 'Học tiếp trên máy khác',
+  syncHow: 'Đăng nhập Google trên cả máy tính và điện thoại, web sẽ tự khớp tiến độ. Không đăng nhập thì vẫn học như bình thường.',
+  syncPrivacy: 'Web lưu email, tên, tiến độ, ngôn ngữ và chủ đề bạn chọn. Chỉ bạn xem được dữ liệu của mình.',
+  signIn: 'Đăng nhập bằng Google',
+  loading: 'Đang tải…',
+  signInFailed: 'Chưa đăng nhập được. Nếu đang mở web trong Zalo hay Facebook, hãy mở bằng Chrome hoặc Safari rồi thử lại.',
+  account: 'Tài khoản',
+  signOut: 'Đăng xuất',
+  signOutNote: 'Đăng xuất rồi thì tiến độ vẫn còn trên máy này, chỉ không khớp với máy khác nữa.',
+  syncStatus: {
+    syncing: 'Đang khớp tiến độ…',
+    synced: 'Tiến độ đã khớp với tài khoản',
+    offline: 'Chưa có mạng. Bạn cứ học, có mạng web sẽ tự khớp.',
+    failed: 'Chưa khớp được tiến độ. Tiến độ vẫn lưu trên máy này.',
+  },
 }
 
 export type Strings = typeof vi
@@ -242,6 +257,21 @@ const en: Strings = {
   ],
   noSpeech: 'This browser can’t read text aloud. Open the site in Chrome or Safari, not inside another app.',
   saveFailed: 'The browser won’t save data, so progress is lost when you close the page. Try leaving private mode.',
+  syncInvite: 'Continue on another device',
+  syncHow: 'Sign in with Google on your computer and phone, and your progress stays in sync. You can keep learning without signing in.',
+  syncPrivacy: 'We store your email, name, progress, language and theme. Only you can see your data.',
+  signIn: 'Sign in with Google',
+  loading: 'Loading…',
+  signInFailed: 'Couldn’t sign in. If you opened this inside another app, open it in Chrome or Safari and try again.',
+  account: 'Account',
+  signOut: 'Sign out',
+  signOutNote: 'After you sign out, your progress stays on this device but no longer syncs.',
+  syncStatus: {
+    syncing: 'Syncing progress…',
+    synced: 'Progress is synced',
+    offline: 'You’re offline. Keep learning; progress will sync when you reconnect.',
+    failed: 'Couldn’t sync. Your progress is still saved on this device.',
+  },
 }
 
 const ko: Strings = {
@@ -363,6 +393,21 @@ const ko: Strings = {
   ],
   noSpeech: '이 브라우저는 소리 내어 읽기를 지원하지 않아요. 다른 앱 안이 아니라 Chrome이나 Safari에서 여세요.',
   saveFailed: '브라우저에 저장할 수 없어서 페이지를 닫으면 기록이 사라져요. 시크릿 모드를 꺼 보세요.',
+  syncInvite: '다른 기기에서 이어서 학습',
+  syncHow: '컴퓨터와 휴대폰에서 Google로 로그인하면 학습 기록이 자동으로 맞춰져요. 로그인하지 않아도 그대로 배울 수 있어요.',
+  syncPrivacy: '이메일, 이름, 학습 기록, 언어와 테마를 저장해요. 내 기록은 나만 볼 수 있어요.',
+  signIn: 'Google로 로그인',
+  loading: '불러오는 중…',
+  signInFailed: '로그인하지 못했어요. 다른 앱 안에서 열었다면 Chrome이나 Safari에서 열어 다시 해 보세요.',
+  account: '계정',
+  signOut: '로그아웃',
+  signOutNote: '로그아웃해도 기록은 이 기기에 남지만, 다른 기기와는 맞춰지지 않아요.',
+  syncStatus: {
+    syncing: '기록을 맞추는 중…',
+    synced: '기록이 계정과 맞춰졌어요',
+    offline: '인터넷에 연결되지 않았어요. 계속 배우면 연결될 때 자동으로 맞춰져요.',
+    failed: '기록을 맞추지 못했어요. 이 기기에는 저장되어 있어요.',
+  },
 }
 
 export const STRINGS: Record<Lang, Strings> = { vi, ko, en }

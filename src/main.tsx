@@ -8,9 +8,11 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { createBrowserStore } from './progress/browserStore'
 import { ProgressProvider } from './progress/ProgressContext'
+import { startAccount } from './sync/account'
 
-// Nơi duy nhất chọn chỗ lưu tiến độ. Giai đoạn 6 đổi dòng này sang bản dùng database.
+// Tiến độ luôn lưu trên trình duyệt trước. Đăng nhập thì được khớp thêm với tài khoản.
 const store = createBrowserStore()
+startAccount(store)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
