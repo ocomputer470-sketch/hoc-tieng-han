@@ -26,6 +26,7 @@ export function ProgressProvider({ store, children }: { store: ProgressStore; ch
       setSaveFailed(true)
       setData(emptyProgress())
     })
+    return store.subscribe(setData)
   }, [store])
 
   const actions = useMemo(() => {

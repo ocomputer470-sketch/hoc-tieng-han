@@ -7,6 +7,7 @@ import { Octopus } from '../pixel/Octopus'
 import { Pixel } from '../pixel/Pixel'
 import { useProgress } from '../progress/ProgressContext'
 import { canType, canWrite, letterStatus } from '../progress/status'
+import { Account } from '../sync/Account'
 import { useTool } from './useTool'
 
 export function Home() {
@@ -70,6 +71,7 @@ export function Home() {
         <progress value={known} max={LETTERS.length} aria-label={s.known(known, LETTERS.length)} />
         {written > 0 && <p className="count written">{s.written(written, LETTERS.length)}</p>}
         {typed > 0 && <p className="count written">{s.typedCount(typed, LETTERS.length)}</p>}
+        <Account />
       </section>
       <div className="columns">
         {column('vowel')}

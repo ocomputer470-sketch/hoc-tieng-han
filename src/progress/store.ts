@@ -28,6 +28,8 @@ export interface Writing {
 export interface ProgressData {
   lang: Lang
   theme: Theme
+  /** Lần cuối chọn ngôn ngữ hoặc chủ đề, dạng ISO. Rỗng là chưa chọn bao giờ */
+  prefsAt: string
   /** null là chưa chọn, web tự đoán theo thiết bị */
   tool: Tool | null
   /** ID các chữ đã mở thẻ */
@@ -40,7 +42,7 @@ export interface ProgressData {
 
 /**
  * Lớp trung gian lưu tiến độ. Giao diện chỉ biết đến interface này.
- * Khi chuyển sang database (giai đoạn 6), viết một bản khác rồi đổi ở main.tsx.
+ * Bản đang dùng lưu trên trình duyệt; đăng nhập thì src/sync giữ cho nó khớp với tài khoản.
  */
 export interface ProgressStore {
   load(): Promise<ProgressData>
@@ -50,6 +52,8 @@ export interface ProgressStore {
   markSeen(letterId: string): Promise<void>
   addAnswer(answer: Answer): Promise<void>
   addWriting(writing: Writing): Promise<void>
+  /** Báo dữ liệu mới sau mỗi lần ghi, kể cả khi thay đổi đến từ máy khác */
+  subscribe(listener: (data: ProgressData) => void): () => void
 }
 
-export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, tool: null, seen: [], answers: [], writings: [] })
+export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, prefsAt: '', tool: null, seen: [], answers: [], writings: [] })
