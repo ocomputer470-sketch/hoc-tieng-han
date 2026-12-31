@@ -58,7 +58,7 @@ button { cursor: pointer; }
 .themes :focus-visible, .theme-list input:focus-visible + .theme-card { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* Tài khoản */
-.account { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .5rem; font-size: .875rem; }
+.account-button { min-width: 0; max-width: 12rem; height: 50px; padding: 0 .8rem; border: 3px solid var(--dark); background: var(--paper); font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .link { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .account-dialog { width: min(26rem, calc(100vw - 2rem)); font-size: 1rem; }
 .account-dialog .notice { margin: 0; }
@@ -279,8 +279,12 @@ fieldset legend { margin-bottom: .6rem; padding: 0; font-weight: 600; }
 
 /* Điện thoại hẹp: đủ chỗ cho nút chủ đề và ngôn ngữ, tên web vẫn đọc được bằng trình đọc màn hình. */
 @media (max-width: 26rem) {
+  .topbar { gap: .4rem; }
+  .langs button { min-width: 38px; }
+  .account-button { padding: 0 .4rem; }
   .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+@media (max-width: 21rem) { .topbar { flex-wrap: wrap; justify-content: flex-end; } }
 @media (min-width: 48rem) {
   .columns { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .card { grid-template-columns: 1fr 1fr; }

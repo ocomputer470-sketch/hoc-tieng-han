@@ -10,6 +10,8 @@ import { Write } from './pages/Write'
 import { Octopus } from './pixel/Octopus'
 import { useProgress } from './progress/ProgressContext'
 import { useRoute } from './router'
+import { Account } from './sync/Account'
+import { useAccount } from './sync/account'
 import { Backdrop } from './theme/Backdrop'
 import { ThemePicker } from './theme/ThemePicker'
 
@@ -22,6 +24,7 @@ const LANGS: { id: Lang; label: string; name: string }[] = [
 export function App() {
   const { lang, s } = useStrings()
   const { data: { theme }, setLang, saveFailed } = useProgress()
+  const { user, sync } = useAccount()
   const route = useRoute()
   const [page, param] = route
   const path = route.join('/')
@@ -52,6 +55,7 @@ export function App() {
           <Octopus className="brand-mark" />
           <span>{s.appName}</span>
         </a>
+        <Account />
         <ThemePicker />
         <div className="langs" role="group" aria-label={s.language}>
           {LANGS.map((l) => (
@@ -63,6 +67,7 @@ export function App() {
       </header>
       <SpeechNotice />
       {saveFailed && <p className="notice" role="status">{s.saveFailed}</p>}
+      {user && sync === 'failed' && <p className="notice" role="status">{s.syncStatus.failed}</p>}
       <main>
         {page === 'learn' && lesson ? (
           <Learn key={lesson.id} lesson={lesson} />

@@ -13,17 +13,24 @@ export interface LocalStore extends ProgressStore {
   read(): ProgressData
   /** Thêm tiến độ từ máy khác vào máy này */
   mergeIn(theirs: Shared): void
+  /** Tài khoản mà tiến độ đang hiện thuộc về, null là chưa đăng nhập */
+  owner(): string | null
   /**
-   * Gắn tiến độ với tài khoản. `carry` là mang tiến độ đang có sang tài khoản đó.
-   * Mặc định chỉ mang khi tiến độ chưa thuộc về ai. Không mang thì cất riêng, để không trộn hai người.
+   * Chuyển sang tiến độ của một tài khoản khi đăng nhập. `carry`: mang luôn tiến độ học lúc chưa đăng nhập vào tài khoản đó.
+   * Không mang thì cất riêng, đăng xuất sẽ thấy lại.
    */
   setOwner(uid: string, carry?: boolean): void
+  /** Đăng xuất: cất tiến độ của tài khoản đi, kể cả phần chưa kịp gửi, để lần đăng nhập sau gửi tiếp */
+  clearOwner(): void
 }
 
 /** Lưu tiến độ trong localStorage của trình duyệt. */
 export function createBrowserStore(storage: () => Storage = () => window.localStorage): LocalStore {
-  function read(): ProgressData {
-    const raw = storage().getItem(KEY)
+  const read = () => parse(storage().getItem(KEY))
+  const owner = () => storage().getItem(OWNER)
+  const stash = (uid: string | null) => `${KEY}:${uid ?? 'guest'}`
+
+  function parse(raw: string | null): ProgressData {
     if (!raw) return emptyProgress()
     let saved: Partial<ProgressData> | null
     try {
@@ -62,15 +69,29 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
   return {
     read,
     mergeIn: (theirs) => change((d) => merge(d, theirs)),
-    setOwner(uid, carry) {
-      const owner = storage().getItem(OWNER)
-      if (owner === uid) return
-      if (!(carry ?? !owner)) {
-        storage().setItem(`${KEY}:${owner ?? 'guest'}`, JSON.stringify(read()))
-        const kept = storage().getItem(`${KEY}:${uid}`)
-        storage().setItem(KEY, kept ?? JSON.stringify(emptyProgress()))
+    owner,
+    setOwner(uid, carry = true) {
+      if (owner() !== uid) {
+        const current = read()
+        const kept = parse(storage().getItem(stash(uid)))
+        const guest = owner() === null
+        storage().setItem(stash(owner()), JSON.stringify(guest && carry ? emptyProgress() : current))
+        storage().setItem(KEY, JSON.stringify({ ...(guest && carry ? merge(kept, current) : kept), tool: current.tool }))
+        storage().setItem(OWNER, uid)
       }
-      storage().setItem(OWNER, uid)
+      notify()
+    },
+    clearOwner() {
+      const uid = owner()
+      if (uid !== null) {
+        const current = read()
+        storage().setItem(stash(uid), JSON.stringify(current))
+        // Giữ nguyên ngôn ngữ và chủ đề đang nhìn thấy, nhưng không coi đó là lựa chọn mới của người đăng nhập sau.
+        const { lang, theme, tool } = current
+        storage().setItem(KEY, JSON.stringify({ ...parse(storage().getItem(stash(null))), lang, theme, tool, prefsAt: '' }))
+        storage().removeItem(OWNER)
+      }
+      // Thẻ trình duyệt khác có thể đã đăng xuất trước, thẻ này vẫn phải vẽ lại.
       notify()
     },
     subscribe(listener) {
