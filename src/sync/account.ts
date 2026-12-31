@@ -4,7 +4,7 @@ import { FIREBASE_CONFIG } from './config'
 import { startSync, type SyncStatus } from './sync'
 import { nameOf } from './username'
 
-/** Đánh dấu máy này đang đăng nhập, để lần sau mở web là tự khớp. */
+/** Tên đang đăng nhập trên máy này, để lần sau mở web là hiện tên ngay và tự khớp. Bản cũ ghi '1'. */
 const FLAG = 'hoc-tieng-han:signed-in'
 // Chỉ dùng khi chạy thử với Firebase giả lập trên máy: VITE_EMULATOR=1 npm run dev
 const EMULATOR = Boolean(import.meta.env.VITE_EMULATOR)
@@ -19,7 +19,7 @@ export interface AccountState {
 
 let state: AccountState = { phase: 'idle', user: null, sync: 'syncing' }
 let store: LocalStore
-/** Lựa chọn khi tạo tài khoản: có mang tiến độ trên máy này sang không */
+/** Lựa chọn khi đăng nhập: có mang tiến độ học lúc chưa đăng nhập vào tài khoản không */
 let carry: boolean | undefined
 let api: ReturnType<typeof import('./firebase')['connect']> | null = null
 const listeners = new Set<() => void>()
@@ -35,7 +35,11 @@ export const accountEnabled = CONFIG !== null
 export function startAccount(local: LocalStore) {
   store = local
   try {
-    if (localStorage.getItem(FLAG)) void loadAccount()
+    const name = localStorage.getItem(FLAG)
+    if (name) {
+      set({ user: { name: name === '1' ? '' : name } })
+      void loadAccount()
+    } else store.clearOwner()
   } catch {
     // Trình duyệt chặn lưu trữ: coi như chưa đăng nhập.
   }
@@ -48,7 +52,7 @@ export async function loadAccount() {
   try {
     api = (await import('./firebase')).connect(CONFIG, EMULATOR)
   } catch {
-    set({ phase: 'broken' })
+    set({ phase: 'broken', sync: 'offline' })
     return
   }
   let stop = () => {}
@@ -56,12 +60,13 @@ export async function loadAccount() {
     stop()
     stop = () => {}
     if (user) {
-      set({ phase: 'ready', user: { name: nameOf(user.email) }, sync: 'syncing' })
+      const name = nameOf(user.email)
+      set({ phase: 'ready', user: { name }, sync: 'syncing' })
       try {
-        localStorage.setItem(FLAG, '1')
+        localStorage.setItem(FLAG, name)
         store.setOwner(user.uid, carry)
         carry = undefined
-        stop = startSync(store, api!.cloudOf(user), (sync) => set({ sync }))
+        stop = startSync(user.uid, store, api!.cloudOf(user), (sync) => set({ sync }))
       } catch {
         set({ sync: 'failed' })
       }
@@ -69,6 +74,7 @@ export async function loadAccount() {
       set({ phase: 'ready', user: null })
       try {
         localStorage.removeItem(FLAG)
+        store.clearOwner()
       } catch {
         // Không lưu được thì cũng không có gì để xoá.
       }
@@ -101,10 +107,9 @@ async function attempt(work: Promise<unknown>): Promise<SignInError | null> {
   }
 }
 
-export const signIn = (name: string, password: string) => attempt(api!.signIn(name, password))
-export async function signUp(name: string, password: string, carryProgress: boolean) {
-  carry = carryProgress
-  const error = await attempt(api!.signUp(name, password))
+export async function signIn(name: string, password: string, options: { create: boolean; carry: boolean }) {
+  carry = options.carry
+  const error = await attempt(options.create ? api!.signUp(name, password) : api!.signIn(name, password))
   if (error) carry = undefined
   return error
 }
