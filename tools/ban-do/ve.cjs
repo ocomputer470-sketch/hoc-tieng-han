@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();await Promise.all(['ngang','doc'].map(async k=>{const p=await b.newPage();p.on('pageerror',e=>console.log(k,e.stack));await p.goto('file://'+__dirname+'/ve.html');
+const d=await p.evaluate(async k=>{const c=document.getElementById('c');render(c,LAYOUTS[k]);return c.toDataURL('image/png')},k);const f=__dirname+'/'+'goc-'+k+'.png';fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log(k,fs.statSync(f).size)}));await b.close()})()

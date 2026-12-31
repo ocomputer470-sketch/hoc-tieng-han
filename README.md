@@ -1,6 +1,6 @@
 # Học tiếng Hàn
 
-Web miễn phí để tự học tiếng Hàn. Hiện có 24 chữ cơ bản: thẻ chữ, giọng đọc, trắc nghiệm, tập viết tay (điện thoại) và tập gõ bàn phím Hàn (máy tính).
+Web miễn phí để tự học tiếng Hàn. Trang chủ là bản đồ phiêu lưu, mỗi vùng là một phần của lộ trình. Hiện có 24 chữ cơ bản: thẻ chữ, giọng đọc, trắc nghiệm, tập viết tay (điện thoại) và tập gõ bàn phím Hàn (máy tính).
 
 Web chạy tại https://ocomputer470-sketch.github.io/hoc-tieng-han/ và tự cập nhật mỗi khi nhánh `main` thay đổi.
 
@@ -19,6 +19,8 @@ npm test
 | Thư mục | Nội dung |
 | --- | --- |
 | `src/content` | Dữ liệu chữ và bài học. ID của chữ là cố định, không đổi |
+| `src/map` | Bản đồ ở trang chủ. Tranh nền tách riêng, vị trí các vùng ở `layouts.ts` |
+| `tools/ban-do` | Mã vẽ tranh nền của bản đồ |
 | `src/progress` | Lưu tiến độ. `store.ts` là lớp trung gian, `browserStore.ts` lưu trên trình duyệt |
 | `src/sync` | Đăng nhập bằng tên, mật khẩu và khớp tiến độ giữa các máy qua Firebase. Cấu hình ở `config.ts` |
 | `src/quiz` | Tạo câu hỏi trắc nghiệm |

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { ListenButton } from '../components/ListenButton'
 import { lettersOf } from '../content/lessons'
+import { REGIONS } from '../content/regions'
 import type { Lesson } from '../content/types'
 import { useStrings } from '../i18n/useStrings'
 import { Octopus } from '../pixel/Octopus'
@@ -28,7 +29,7 @@ export function Learn({ lesson }: { lesson: Lesson }) {
   return (
     <div className={`learn ${letter.kind}`}>
       <div className="page-head">
-        <a href="#/">← {s.back}</a>
+        <a href="#/place/alphabet">← {REGIONS[0]!.title[lang]}</a>
         <h1>{s.lesson(kindName, lesson.index)}</h1>
       </div>
       <nav className="strip" aria-label={s.lesson(kindName, lesson.index)}>
