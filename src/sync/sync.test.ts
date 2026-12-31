@@ -4,6 +4,7 @@ import { merge, type Changes, type Shared } from '../progress/merge'
 import { letterStatus } from '../progress/status'
 import { emptyProgress, type Answer } from '../progress/store'
 import { decodeAnswer, decodeWriting, encodeAnswer, encodeWriting } from './codec'
+import { emailOf, NAME_PATTERN, nameOf } from './username'
 import { startSync, type Cloud, type SyncStatus } from './sync'
 
 const answer = (minute: number, correct = true): Answer => ({
@@ -113,4 +114,24 @@ test('ghi gọn rồi đọc lại không mất gì, dòng hỏng thì bỏ qua'
   expect(decodeWriting(encodeWriting(w))).toEqual(w)
   expect(decodeAnswer('x')).toBe(null)
   expect(decodeWriting('')).toBe(null)
+})
+
+test('quên mật khẩu rồi tạo tài khoản mới thì mang được tiến độ theo, hoặc bắt đầu lại từ đầu', async () => {
+  const pc = device()
+  await pc.addAnswer(answer(1))
+  pc.setOwner('cu')
+  pc.setOwner('moi', true)
+  expect(pc.read().answers).toEqual([answer(1)])
+  const shared = device()
+  await shared.addAnswer(answer(1))
+  shared.setOwner('ban', false)
+  expect(shared.read().answers).toEqual([])
+})
+
+test('tên đăng nhập không phân biệt hoa thường và đọc ngược lại được', () => {
+  expect(emailOf(' Robellia ')).toBe(emailOf('robellia'))
+  expect(nameOf(emailOf('An_24'))).toBe('an_24')
+  const ok = (s: string) => new RegExp(`^(?:${NAME_PATTERN})$`, 'v').test(s)
+  expect(['an', 'Nguyễn', 'a b c', 'a@b.c', 'x'.repeat(21)].some(ok)).toBe(false)
+  expect(['an1', 'be-meo_24'].every(ok)).toBe(true)
 })

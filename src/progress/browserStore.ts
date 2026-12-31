@@ -13,8 +13,11 @@ export interface LocalStore extends ProgressStore {
   read(): ProgressData
   /** Thêm tiến độ từ máy khác vào máy này */
   mergeIn(theirs: Shared): void
-  /** Gắn tiến độ với tài khoản. Nếu trước đó là của người khác thì cất riêng, không trộn hai người */
-  setOwner(uid: string): void
+  /**
+   * Gắn tiến độ với tài khoản. `carry` là mang tiến độ đang có sang tài khoản đó.
+   * Mặc định chỉ mang khi tiến độ chưa thuộc về ai. Không mang thì cất riêng, để không trộn hai người.
+   */
+  setOwner(uid: string, carry?: boolean): void
 }
 
 /** Lưu tiến độ trong localStorage của trình duyệt. */
@@ -59,11 +62,11 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
   return {
     read,
     mergeIn: (theirs) => change((d) => merge(d, theirs)),
-    setOwner(uid) {
+    setOwner(uid, carry) {
       const owner = storage().getItem(OWNER)
       if (owner === uid) return
-      if (owner) {
-        storage().setItem(`${KEY}:${owner}`, JSON.stringify(read()))
+      if (!(carry ?? !owner)) {
+        storage().setItem(`${KEY}:${owner ?? 'guest'}`, JSON.stringify(read()))
         const kept = storage().getItem(`${KEY}:${uid}`)
         storage().setItem(KEY, kept ?? JSON.stringify(emptyProgress()))
       }

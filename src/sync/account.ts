@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { LocalStore } from '../progress/browserStore'
 import { FIREBASE_CONFIG } from './config'
 import { startSync, type SyncStatus } from './sync'
+import { nameOf } from './username'
 
 /** Đánh dấu máy này đang đăng nhập, để lần sau mở web là tự khớp. */
 const FLAG = 'hoc-tieng-han:signed-in'
@@ -12,13 +13,14 @@ const CONFIG = EMULATOR ? { apiKey: 'demo', projectId: 'demo-hangul', authDomain
 export interface AccountState {
   /** idle: chưa tải phần đăng nhập. ready: bấm đăng nhập được. broken: không tải được. */
   phase: 'idle' | 'loading' | 'ready' | 'broken'
-  user: { email: string } | null
+  user: { name: string } | null
   sync: SyncStatus
-  signInFailed: boolean
 }
 
-let state: AccountState = { phase: 'idle', user: null, sync: 'syncing', signInFailed: false }
+let state: AccountState = { phase: 'idle', user: null, sync: 'syncing' }
 let store: LocalStore
+/** Lựa chọn khi tạo tài khoản: có mang tiến độ trên máy này sang không */
+let carry: boolean | undefined
 let api: ReturnType<typeof import('./firebase')['connect']> | null = null
 const listeners = new Set<() => void>()
 
@@ -39,7 +41,7 @@ export function startAccount(local: LocalStore) {
   }
 }
 
-/** Tải sẵn phần đăng nhập. Phải xong trước khi bấm nút, vì Safari chặn cửa sổ Google nếu nó mở chậm. */
+/** Tải phần đăng nhập khi cần. */
 export async function loadAccount() {
   if (!CONFIG || state.phase === 'loading' || state.phase === 'ready') return
   set({ phase: 'loading' })
@@ -54,10 +56,11 @@ export async function loadAccount() {
     stop()
     stop = () => {}
     if (user) {
-      set({ phase: 'ready', user: { email: user.email ?? '' }, sync: 'syncing', signInFailed: false })
+      set({ phase: 'ready', user: { name: nameOf(user.email) }, sync: 'syncing' })
       try {
         localStorage.setItem(FLAG, '1')
-        store.setOwner(user.uid)
+        store.setOwner(user.uid, carry)
+        carry = undefined
         stop = startSync(store, api!.cloudOf(user), (sync) => set({ sync }))
       } catch {
         set({ sync: 'failed' })
@@ -73,17 +76,38 @@ export async function loadAccount() {
   })
 }
 
-export async function signIn() {
-  set({ signInFailed: false })
+/** Kết quả một lần bấm trong khung đăng nhập. `other` là lỗi chưa biết trước. */
+export type SignInError = 'wrong' | 'taken' | 'weak' | 'name' | 'busy' | 'network' | 'other'
+
+const ERRORS: Record<string, SignInError> = {
+  // Firebase cố ý không nói là sai tên hay sai mật khẩu.
+  'auth/invalid-credential': 'wrong',
+  'auth/wrong-password': 'wrong',
+  'auth/user-not-found': 'wrong',
+  'auth/email-already-in-use': 'taken',
+  'auth/weak-password': 'weak',
+  'auth/password-does-not-meet-requirements': 'weak',
+  'auth/invalid-email': 'name',
+  'auth/too-many-requests': 'busy',
+  'auth/network-request-failed': 'network',
+}
+
+async function attempt(work: Promise<unknown>): Promise<SignInError | null> {
   try {
-    await api!.signIn()
+    await work
+    return null
   } catch (e) {
-    const code = (e as { code?: string }).code
-    // Người học tự đóng cửa sổ Google thì không phải lỗi.
-    if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') set({ signInFailed: true })
+    return ERRORS[(e as { code?: string }).code ?? ''] ?? 'other'
   }
 }
 
+export const signIn = (name: string, password: string) => attempt(api!.signIn(name, password))
+export async function signUp(name: string, password: string, carryProgress: boolean) {
+  carry = carryProgress
+  const error = await attempt(api!.signUp(name, password))
+  if (error) carry = undefined
+  return error
+}
 export const signOut = () => api!.signOut()
 
 const subscribe = (l: () => void) => {

@@ -1,17 +1,22 @@
 import { initializeApp } from 'firebase/app'
-import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
+import {
+  browserLocalPersistence, connectAuthEmulator, createUserWithEmailAndPassword, indexedDBLocalPersistence, initializeAuth,
+  onAuthStateChanged, signInWithEmailAndPassword, signOut, type User,
+} from 'firebase/auth'
 import { arrayUnion, collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, writeBatch, type SnapshotMetadata } from 'firebase/firestore'
 import type { Shared } from '../progress/merge'
 import { emptyProgress, type Answer, type Writing } from '../progress/store'
 import { isTheme } from '../theme/themes'
 import { decodeAnswer, decodeWriting, encodeAnswer, encodeWriting } from './codec'
+import { emailOf, nameOf } from './username'
 import type { Cloud } from './sync'
 
 // File này chỉ được tải khi người học mở phần đăng nhập, để trang chính vẫn nhẹ.
 
 export function connect(config: object, emulator = false) {
   const app = initializeApp(config)
-  const auth = getAuth(app)
+  // Không dùng getAuth: nó kéo theo phần cửa sổ đăng nhập Google mà web không cần.
+  const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })
   const db = getFirestore(app)
   if (emulator) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
@@ -19,7 +24,7 @@ export function connect(config: object, emulator = false) {
   }
 
   /**
-   * users/{uid}: email, tên, ngôn ngữ, chủ đề, các chữ đã mở.
+   * users/{uid}: tên đăng nhập, ngôn ngữ, chủ đề, các chữ đã mở.
    * users/{uid}/log/{năm-tháng}: lịch sử trả lời và tập viết trong tháng đó.
    * arrayUnion chỉ thêm chứ không ghi đè, nên hai máy học cùng lúc vẫn đủ.
    */
@@ -76,7 +81,7 @@ export function connect(config: object, emulator = false) {
 
       async push({ prefs, seen, answers, writings }) {
         const batch = writeBatch(db)
-        batch.set(profile, { email: user.email, name: user.displayName, ...prefs, ...(seen.length && { seen: arrayUnion(...seen) }) }, { merge: true })
+        batch.set(profile, { name: nameOf(user.email), ...prefs, ...(seen.length && { seen: arrayUnion(...seen) }) }, { merge: true })
         const months = new Map<string, { answers: string[]; writings: string[] }>()
         const month = (x: Answer | Writing) => {
           const id = x.at.slice(0, 7)
@@ -97,11 +102,8 @@ export function connect(config: object, emulator = false) {
 
   return {
     onUser: (fn: (user: User | null) => void) => onAuthStateChanged(auth, fn),
-    signIn: () => {
-      const google = new GoogleAuthProvider()
-      google.setCustomParameters({ prompt: 'select_account' })
-      return signInWithPopup(auth, google)
-    },
+    signIn: (name: string, password: string) => signInWithEmailAndPassword(auth, emailOf(name), password),
+    signUp: (name: string, password: string) => createUserWithEmailAndPassword(auth, emailOf(name), password),
     signOut: () => signOut(auth),
     cloudOf,
   }

@@ -63,7 +63,13 @@ button { cursor: pointer; }
 .account-dialog { width: min(26rem, calc(100vw - 2rem)); font-size: 1rem; }
 .account-dialog .notice { margin: 0; }
 .account-dialog .btn:disabled { opacity: .6; cursor: default; }
-.email { font-weight: 600; overflow-wrap: anywhere; }
+.sign-in, .sign-in label { display: grid; gap: .3rem; }
+.sign-in { gap: .9rem; }
+.sign-in label { font-size: .875rem; font-weight: 600; }
+.sign-in input { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 3px solid var(--dark); border-radius: 0; background: var(--paper); font-size: 1rem; font-weight: 400; }
+.sign-in .check { grid-template-columns: auto 1fr; align-items: center; gap: .6rem; min-height: 44px; font-weight: 400; }
+.sign-in .check input { width: 1.4rem; min-height: 1.4rem; margin: 0; accent-color: var(--accent); }
+.account-name { font-weight: 600; overflow-wrap: anywhere; }
 .fine { color: var(--muted); font-size: .875rem; }
 
 .notice { margin-bottom: 1.25rem; padding: .75rem 1rem; border: 3px solid var(--dark); background: #ffe7a3; color: #2b1d14; }

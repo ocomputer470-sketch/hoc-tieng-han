@@ -20,7 +20,7 @@ npm test
 | --- | --- |
 | `src/content` | Dữ liệu chữ và bài học. ID của chữ là cố định, không đổi |
 | `src/progress` | Lưu tiến độ. `store.ts` là lớp trung gian, `browserStore.ts` lưu trên trình duyệt |
-| `src/sync` | Đăng nhập Google và khớp tiến độ giữa các máy qua Firebase. Cấu hình ở `config.ts` |
+| `src/sync` | Đăng nhập bằng tên, mật khẩu và khớp tiến độ giữa các máy qua Firebase. Cấu hình ở `config.ts` |
 | `src/quiz` | Tạo câu hỏi trắc nghiệm |
 | `src/writing` | Nét mẫu của từng chữ (`strokes.ts`), chấm nét (`grade.ts`) và khung vẽ |
 | `src/typing` | Bàn phím Hàn 2 bộ, ghép chữ khi gõ và màn hình tập gõ |
