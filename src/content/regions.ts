@@ -33,7 +33,7 @@ export const REGIONS: Region[] = [
   {
     id: 'first-sentences',
     title: { vi: '2. Câu đầu tiên', ko: '2. 첫 문장', en: '2. First sentences' },
-    place: { vi: 'Rừng nấm', ko: '버섯 숲', en: 'Mushroom Forest' },
+    place: { vi: 'Đế đô', ko: '황제의 도읍', en: 'Imperial Capital' },
     goal: { vi: 'Tự giới thiệu được vài câu.', ko: '몇 문장으로 자기소개를 할 수 있어요.', en: 'Introduce yourself in a few sentences.' },
     soon: [
       { vi: 'Chào hỏi', ko: '인사', en: 'Greetings' },
@@ -57,7 +57,7 @@ export const REGIONS: Region[] = [
   {
     id: 'writing-basic',
     title: { vi: 'Viết đoạn cơ bản', ko: '기초 글쓰기', en: 'Basic writing' },
-    place: { vi: 'Nhà cây đưa thư', ko: '우체부 나무집', en: 'Mail Treehouse' },
+    place: { vi: 'Vùng đất của Elf', ko: '엘프의 땅', en: 'Land of the Elves' },
     goal: { vi: 'Viết đoạn văn 2 đến 5 câu.', ko: '2~5문장으로 글을 쓸 수 있어요.', en: 'Write short texts of 2 to 5 sentences.' },
     soon: [
       { vi: 'Giới thiệu bản thân', ko: '자기소개', en: 'Introducing yourself' },
@@ -70,7 +70,7 @@ export const REGIONS: Region[] = [
   {
     id: 'food-and-travel',
     title: { vi: '4. Ăn uống và đi lại', ko: '4. 음식과 길 찾기', en: '4. Food and travel' },
-    place: { vi: 'Chợ đêm lữ hành', ko: '여행자 야시장', en: 'Travellers’ Night Market' },
+    place: { vi: 'Chợ đêm thế giới ngầm', ko: '지하 세계 야시장', en: 'Underworld Night Market' },
     goal: { vi: 'Gọi món, mua đồ và hỏi đường được.', ko: '주문하고, 물건을 사고, 길을 물을 수 있어요.', en: 'Order food, shop and ask for directions.' },
     soon: [
       { vi: 'Giá tiền', ko: '가격', en: 'Prices' },
@@ -82,7 +82,7 @@ export const REGIONS: Region[] = [
   {
     id: 'conversation',
     title: { vi: '5. Giao tiếp mở rộng', ko: '5. 폭넓은 대화', en: '5. Wider conversation' },
-    place: { vi: 'Lâu đài tuyết', ko: '눈의 성', en: 'Snow Castle' },
+    place: { vi: 'Vịnh Belrin', ko: '벨린만', en: 'Belrin Bay' },
     goal: { vi: 'Kể chuyện quá khứ, tương lai và nhờ giúp được.', ko: '과거와 미래를 말하고 도움을 부탁할 수 있어요.', en: 'Talk about past and future, and ask for help.' },
     soon: [
       { vi: 'Quá khứ và tương lai', ko: '과거와 미래', en: 'Past and future' },
@@ -95,7 +95,7 @@ export const REGIONS: Region[] = [
   {
     id: 'writing-advanced',
     title: { vi: 'Viết đoạn nâng cao', ko: '심화 글쓰기', en: 'Advanced writing' },
-    place: { vi: 'Tháp cổ thư', ko: '고서의 탑', en: 'Tower of Old Books' },
+    place: { vi: 'Tháp pháp sư', ko: '마법사의 탑', en: 'Wizard’s Tower' },
     goal: { vi: 'Viết đoạn văn 5 đến 10 câu dùng được ngoài đời.', ko: '실생활에서 쓰는 글을 5~10문장으로 쓸 수 있어요.', en: 'Write 5 to 10 sentences for real-life needs.' },
     soon: [
       { vi: 'Đánh giá quán', ko: '가게 후기', en: 'Reviewing a restaurant' },

@@ -61,7 +61,7 @@ export function WorldMap({ known, total, tag }: { known: number; total: number; 
         <a key={r.id} className="place" href={`#/place/${r.id}`} style={at(layout.spots[i]!, layout)} onClick={(e) => visit(e, i)}>
           <span className={`plaque region-${i + 1}`}>
             <strong>{r.title[lang]}</strong>
-            <span>{r.ready ? s.known(known, total) : s.notReady}</span>
+            <span>{r.ready ? s.known(known, total) : r.place[lang]}</span>
             {r.ready && tag && <span className="here">{tag}</span>}
           </span>
         </a>

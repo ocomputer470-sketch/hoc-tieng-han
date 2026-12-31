@@ -114,14 +114,16 @@ progress::-moz-progress-bar { background: var(--accent); }
 .region-2 { background: #dcf3bf; }
 .region-3 { background: #e9e2f4; }
 .region-4 { background: #ffdfa3; }
-.region-5 { background: #ffd5ce; }
-.region-6 { background: #fff; }
-.region-7 { background: #dfd8fa; }
+.region-5 { background: #f3c6ee; }
+.region-6 { background: #cdf3ea; }
+.region-7 { background: #cfd6fb; }
 .place:focus-visible { outline: none; }
 .place:focus-visible .plaque { outline: 3px solid #fff; box-shadow: 0 0 0 6px #3a2417; }
 .here { position: absolute; left: 50%; top: calc(100% - 1px); transform: translateX(-50%); padding: 0 .4rem; border: 2px solid #4a2d18; background: #ffd24a; font-weight: 600; white-space: nowrap; }
 .walker { position: absolute; transform: translate(-50%, calc(8px - 100%)); pointer-events: none; }
 .walker .octopus { --px: 1.6px; display: block; }
+/* Bản đồ hẹp: chữ nhỏ lại để tên hai vùng cạnh nhau không chạm nhau. */
+@media (max-width: 24rem), (min-width: 42rem) and (max-width: 50rem) { .plaque { padding-inline: .3rem; font-size: .75rem; } .plaque strong { font-size: .8125rem; } }
 @media (min-width: 62rem) { .place { width: 13.25rem; } .plaque strong { font-size: .9375rem; } }
 
 fieldset .fine { margin-bottom: .6rem; }
