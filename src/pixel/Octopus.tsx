@@ -57,14 +57,15 @@ const FACES: Record<Mood, string[]> = {
 
 /**
  * Mascot của web. Thêm tâm trạng mới bằng cách thêm một khuôn mặt vào FACES.
+ * standing: bỏ chỗ ngồi (ốc quế) để đi lại trên bản đồ.
  * Mỗi ô luôn rộng bằng --px, nên đội mũ hay ngồi ốc quế thì thân vẫn giữ nguyên cỡ.
  */
-export function Octopus({ mood = 'idle', theme, className = '' }: { mood?: Mood; theme?: Theme; className?: string }) {
+export function Octopus({ mood = 'idle', theme, className = '', standing = false }: { mood?: Mood; theme?: Theme; className?: string; standing?: boolean }) {
   const { data } = useProgress()
   const { seat, skin, props = [] } = COSTUMES[theme ?? data.theme] ?? {}
   const body = { x: 0, y: 0, rows: BODY }
   const face = { x: 0, y: 0, rows: FACES[mood] }
-  const layers = [seat, body, skin, face, ...props].filter((l) => l !== undefined)
+  const layers = [standing ? undefined : seat, body, skin, face, ...props].filter((l) => l !== undefined)
   const left = Math.min(...layers.map((b) => b.x))
   const top = Math.min(...layers.map((b) => b.y))
   const width = Math.max(...layers.map((b) => b.x + b.rows[0]!.length)) - left

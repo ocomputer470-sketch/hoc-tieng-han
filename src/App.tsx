@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import { SpeechNotice } from './components/SpeechNotice'
 import { LESSONS } from './content/lessons'
+import { REGIONS } from './content/regions'
 import type { Lang } from './content/types'
 import { useStrings } from './i18n/useStrings'
 import { Home } from './pages/Home'
 import { Learn } from './pages/Learn'
+import { Place } from './pages/Place'
 import { Quiz } from './pages/Quiz'
 import { Write } from './pages/Write'
 import { Octopus } from './pixel/Octopus'
@@ -46,6 +48,7 @@ export function App() {
   }, [path])
 
   const lesson = LESSONS.find((l) => l.id === param)
+  const region = REGIONS.find((r) => r.id === param)
 
   return (
     <div className="app">
@@ -73,6 +76,8 @@ export function App() {
           <Learn key={lesson.id} lesson={lesson} />
         ) : page === 'write' && lesson ? (
           <Write key={lesson.id} lesson={lesson} />
+        ) : page === 'place' && region ? (
+          <Place region={region} />
         ) : page === 'quiz' ? (
           <Quiz key={param ?? 'all'} initialScope={param} />
         ) : (

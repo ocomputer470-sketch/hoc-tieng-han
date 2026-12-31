@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ListenButton } from '../components/ListenButton'
 import { lettersOf } from '../content/lessons'
+import { REGIONS } from '../content/regions'
 import type { Lesson, Letter } from '../content/types'
 import { useStrings } from '../i18n/useStrings'
 import { Octopus } from '../pixel/Octopus'
@@ -19,7 +20,7 @@ import { useTool } from './useTool'
 const SHOW_AFTER = 2
 
 export function Write({ lesson }: { lesson: Lesson }) {
-  const { s } = useStrings()
+  const { lang, s } = useStrings()
   const { data } = useProgress()
   const { tool, chosen, setTool } = useTool()
   const letters = lettersOf(lesson)
@@ -35,7 +36,7 @@ export function Write({ lesson }: { lesson: Lesson }) {
   return (
     <div className={`write ${letter.kind}`}>
       <div className="page-head">
-        <a href="#/">← {s.back}</a>
+        <a href="#/place/alphabet">← {REGIONS[0]!.title[lang]}</a>
         <h1>{tool === 'type' ? s.typing : s.write}: {title}</h1>
       </div>
       <nav className="strip" aria-label={title}>

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ListenButton } from '../components/ListenButton'
 import { LESSONS, lettersOf } from '../content/lessons'
-import { LETTERS } from '../content/letters'
 import type { Letter } from '../content/types'
 import { useStrings } from '../i18n/useStrings'
 import { Octopus } from '../pixel/Octopus'
@@ -16,25 +15,16 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
   const { addAnswer } = useProgress()
   const audible = canHear(useSpeechStatus())
 
-  const scopes: { id: string; name: string; letters: Letter[] }[] = [
-    { id: 'all', name: s.all, letters: LETTERS },
-    { id: 'vowels', name: s.vowels, letters: LETTERS.filter((l) => l.kind === 'vowel') },
-    { id: 'consonants', name: s.consonants, letters: LETTERS.filter((l) => l.kind === 'consonant') },
-    ...LESSONS.map((l) => ({
-      id: l.id,
-      name: s.lesson(l.kind === 'vowel' ? s.vowels : s.consonants, l.index),
-      letters: lettersOf(l),
-    })),
-  ]
-
-  const [scopeId, setScopeId] = useState(scopes.some((x) => x.id === initialScope) ? initialScope! : 'all')
+  // Đường dẫn không ghi bài nào thì chọn sẵn tất cả.
+  const [picked, setPicked] = useState(() => (LESSONS.some((l) => l.id === initialScope) ? [initialScope!] : LESSONS.map((l) => l.id)))
   const [chosenStyle, setStyle] = useState<QuizStyle>('mix')
   const style: QuizStyle = audible ? chosenStyle : 'look'
   const [questions, setQuestions] = useState<Question[] | null>(null)
   const [index, setIndex] = useState(0)
   const [picks, setPicks] = useState<Letter[]>([])
 
-  const scope = scopes.find((x) => x.id === scopeId)!
+  const everything = picked.length === LESSONS.length
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
 
   // Đọc ngay trong lúc xử lý cú bấm, vì iPhone chặn âm thanh tự phát.
   const play = (q: Question | undefined) => {
@@ -59,11 +49,16 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
         </div>
         <fieldset>
           <legend>{s.scope}</legend>
+          <p className="fine">{s.mixLead}</p>
           <div className="choices">
-            {scopes.map((x) => (
-              <label key={x.id}>
-                <input type="radio" name="scope" checked={x.id === scopeId} onChange={() => setScopeId(x.id)} />
-                <span>{x.name}</span>
+            <label>
+              <input type="checkbox" checked={everything} onChange={() => setPicked(everything ? [] : LESSONS.map((l) => l.id))} />
+              <span>{s.all}</span>
+            </label>
+            {LESSONS.map((l) => (
+              <label key={l.id}>
+                <input type="checkbox" checked={picked.includes(l.id)} onChange={() => toggle(l.id)} />
+                <span>{s.lesson(l.kind === 'vowel' ? s.vowels : s.consonants, l.index)}</span>
               </label>
             ))}
           </div>
@@ -79,7 +74,9 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
             ))}
           </div>
         </fieldset>
-        <button type="button" className="btn wide" onClick={() => begin(scope.letters)}>{s.begin(QUIZ_LENGTH)}</button>
+        <button type="button" className="btn wide" disabled={picked.length === 0} onClick={() => begin(LESSONS.filter((l) => picked.includes(l.id)).flatMap(lettersOf))}>
+          {picked.length ? s.begin(QUIZ_LENGTH) : s.pickOne}
+        </button>
       </div>
     )
   }
