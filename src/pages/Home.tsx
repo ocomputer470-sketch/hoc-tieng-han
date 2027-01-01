@@ -20,7 +20,7 @@ export function Home() {
   const nextName = next && s.lesson(next.kind === 'vowel' ? s.vowels : s.consonants, next.index)
 
   return (
-    <>
+    <div className="home-page">
       <section className="intro">
         <h1>{s.homeTitle}</h1>
         <div className="talk small">
@@ -33,6 +33,6 @@ export function Home() {
         </div>
       </section>
       <WorldMap known={known} total={LETTERS.length} tag={next && (started ? s.resume : s.start)} />
-    </>
+    </div>
   )
 }

@@ -339,3 +339,28 @@ fieldset legend { margin-bottom: .6rem; padding: 0; font-weight: 600; }
   .place:hover .plaque { background: #ffe39a; }
   a.tile:hover, .option:not(:disabled):hover, .choices label:hover span { border-color: var(--accent); }
 }
+
+/* Màn hình máy tính: phóng cả giao diện theo bậc. Hầu hết kích thước tính bằng rem nên chỉ cần đổi cỡ chữ gốc.
+   Màn hình thấp thì giữ cỡ cũ, để bàn phím tập gõ không tụt xuống dưới. */
+@media (min-width: 90rem) { .app { max-width: 70rem; } }
+@media (min-width: 90rem) and (min-height: 50rem) { html { font-size: 112.5%; } }
+@media (min-width: 110rem) and (min-height: 50rem) { html { font-size: 125%; } }
+@media (min-width: 150rem) and (min-height: 70rem) { html { font-size: 150%; } }
+
+/* Trang chủ trên máy tính: lời chào ở bên trái, bản đồ ở bên phải, to vừa chiều cao màn hình nhưng không nhỏ hơn 960px. */
+@media (min-width: 83rem) {
+  .app:has(.home-page) { --side: 18rem; --map: clamp(960px, (100dvh - 50px - 3.25rem) * 960 / 660, 100vw - var(--side) - 5rem); max-width: calc(var(--side) + var(--map) + 4rem); padding-bottom: 1rem; }
+  .home-page { display: grid; grid-template-columns: var(--side) var(--map); align-items: center; gap: 2rem; }
+  .home-page .intro { grid-template-columns: 1fr; gap: 1.5rem; margin: 0; }
+  .home-page .talk { flex-direction: column; gap: 1.25rem; }
+  .home-page .talk .octopus { --px: .5rem; }
+  .home-page .bubble { flex: none; width: 100%; }
+  .home-page .bubble::before { left: calc(50% - 6px); top: -9px; width: 12px; height: 9px; background: linear-gradient(var(--bubble), var(--bubble)) bottom / 6px 6px no-repeat, var(--dark); }
+  .home-page .intro-actions { display: grid; }
+  .home-page .map { width: 100%; }
+  /* Tên vùng và bạch tuộc phóng theo bản đồ, giữ đúng tỉ lệ nên không chạm nhau. */
+  .place { width: calc(212 * var(--unit)); }
+  .plaque { font-size: calc(13 * var(--unit)); }
+  .plaque strong { font-size: calc(15 * var(--unit)); }
+  .walker .octopus { --px: calc(1.6 * var(--unit)); }
+}
