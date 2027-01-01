@@ -3,6 +3,9 @@ import { ListenButton } from '../components/ListenButton'
 import { lettersOf } from '../content/lessons'
 import { REGIONS } from '../content/regions'
 import type { Lesson, Letter } from '../content/types'
+import { has, stockOf } from '../forge/bag'
+import { getItem } from '../forge/items'
+import { useForgeStrings } from '../forge/strings'
 import { useStrings } from '../i18n/useStrings'
 import { Octopus } from '../pixel/Octopus'
 import { useProgress } from '../progress/ProgressContext'
@@ -117,7 +120,11 @@ function Practice(props: {
 }) {
   const { letter, mode, onRedo, onFree, nextHref, nextLabel } = props
   const { s } = useStrings()
-  const { addWriting } = useProgress()
+  const f = useForgeStrings()
+  const { data, addWriting } = useProgress()
+  const pencil = mode === 'free' && has(stockOf(data.forge, getItem('pencil')!))
+  /** Nét được bút của vua Elf chỉ, mỗi lần viết một nét */
+  const [helpAt, setHelpAt] = useState<number | null>(null)
   const [strokes, setStrokes] = useState(STROKES[letter.id]!)
   const [done, setDone] = useState(0)
   const [misses, setMisses] = useState(0)
@@ -136,7 +143,8 @@ function Practice(props: {
       setDone(done + 1)
       setTries(0)
       setMiss(null)
-      if (done + 1 === plan.length) addWriting({ letterId: letter.id, mode, misses, at: new Date().toISOString() })
+      // Có bút giúp thì không tính là tự viết được.
+      if (done + 1 === plan.length && helpAt === null) addWriting({ letterId: letter.id, mode, misses, at: new Date().toISOString() })
     }
     const grade = gradeStroke(stroke, strokes, done, mode)
     if (grade.ok) return accept(strokes)
@@ -147,13 +155,14 @@ function Practice(props: {
     setMiss({ why: grade.miss, stroke })
   }
 
-  const shown = mode === 'free' && tries >= SHOW_AFTER
+  const helped = helpAt === done && !finished
+  const shown = mode === 'free' && (helped || tries >= SHOW_AFTER)
   const hint = mode === 'trace' || shown ? 'stroke' : tries > 0 ? 'dot' : 'none'
   const message = finished
-    ? mode === 'trace' ? s.traceDone : misses === 0 ? s.freeDone : s.freeDoneMissed(misses)
+    ? mode === 'trace' ? s.traceDone : helpAt !== null ? f.strokeDone : misses === 0 ? s.freeDone : s.freeDoneMissed(misses)
     : miss
       ? shown ? `${s.misses[miss.why]} ${s.freeHint}` : s.misses[miss.why]
-      : done > 0 ? s.strokeOk(done + 1, total) : mode === 'trace' ? s.traceStart : s.freeStart
+      : helped ? f.strokeShown : done > 0 ? s.strokeOk(done + 1, total) : mode === 'trace' ? s.traceStart : s.freeStart
 
   return (
     <div className="write-main">
@@ -179,6 +188,7 @@ function Practice(props: {
           <ListenButton text={letter.spoken} label={s.listen} />
           <button type="button" className="btn small ghost" disabled={demo} onClick={() => setDemo(true)}>{s.demo}</button>
           <button type="button" className="btn small ghost" onClick={onRedo}>{s.redo}</button>
+          {pencil && helpAt === null && !finished && <button type="button" className="btn small ghost" onClick={() => setHelpAt(done)}>{f.showStroke}</button>}
         </div>
         <div className="pager">
           {finished && mode === 'trace' && <button type="button" className="btn" onClick={onFree}>{s.toFree}</button>}

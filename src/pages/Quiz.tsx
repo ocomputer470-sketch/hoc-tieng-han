@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ListenButton } from '../components/ListenButton'
 import { LESSONS, lettersOf } from '../content/lessons'
+import { getLetter } from '../content/letters'
 import type { Letter } from '../content/types'
+import { has, stockOf } from '../forge/bag'
+import { getItem } from '../forge/items'
+import { pausedQuiz, savePaused } from '../forge/recent'
+import { useForgeStrings } from '../forge/strings'
 import { useStrings } from '../i18n/useStrings'
 import { Octopus } from '../pixel/Octopus'
 import { useProgress } from '../progress/ProgressContext'
@@ -12,7 +17,13 @@ const STYLES: QuizStyle[] = ['mix', 'look', 'listen']
 
 export function Quiz({ initialScope }: { initialScope?: string }) {
   const { s } = useStrings()
-  const { addAnswer } = useProgress()
+  const f = useForgeStrings()
+  const { data, addAnswer, addForge } = useProgress()
+  const cards = stockOf(data.forge, getItem('card')!)
+  const bed = has(stockOf(data.forge, getItem('bed')!))
+  const [paused, setPaused] = useState(pausedQuiz)
+  /** Mỗi bài đổi được một câu bằng thẻ bài */
+  const [swapped, setSwapped] = useState(false)
   const audible = canHear(useSpeechStatus())
 
   // Đường dẫn không ghi bài nào thì chọn sẵn tất cả.
@@ -36,7 +47,39 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
     setQuestions(quiz)
     setIndex(0)
     setPicks([])
+    setSwapped(false)
     play(quiz[0])
+    window.scrollTo(0, 0)
+  }
+
+  const swap = () => {
+    const current = questions![index]!
+    const others = LESSONS.filter((l) => picked.includes(l.id)).flatMap(lettersOf).filter((l) => l.id !== current.letter.id)
+    const [other] = makeQuiz(others, style, 1)
+    if (!other) return
+    addForge([{ kind: 'used', item: 'card', at: new Date().toISOString() }])
+    setSwapped(true)
+    setQuestions(questions!.map((q, i) => (i === index ? other : q)))
+    play(other)
+  }
+
+  const rest = () => {
+    const saved = { questions: questions!.map((q) => ({ letter: q.letter.id, mode: q.mode, options: q.options.map((o) => o.id) })), picks: picks.map((p) => p.id) }
+    savePaused(saved)
+    setPaused(saved)
+    setQuestions(null)
+    window.scrollTo(0, 0)
+  }
+
+  const resume = () => {
+    const quiz = paused!.questions.map((q) => ({ letter: getLetter(q.letter), mode: audible ? q.mode : ('look' as const), options: q.options.map(getLetter) }))
+    setQuestions(quiz)
+    setPicks(paused!.picks.map(getLetter))
+    setIndex(paused!.picks.length)
+    setSwapped(false)
+    savePaused(null)
+    setPaused(null)
+    play(quiz[paused!.picks.length])
     window.scrollTo(0, 0)
   }
 
@@ -47,6 +90,7 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
           <a href="#/">← {s.back}</a>
           <h1>{s.quiz}</h1>
         </div>
+        {bed && paused && <button type="button" className="btn wide" onClick={resume}>{f.resume(paused.picks.length + 1, paused.questions.length)}</button>}
         <fieldset>
           <legend>{s.scope}</legend>
           <p className="fine">{s.mixLead}</p>
@@ -98,7 +142,7 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
 
   return (
     <QuestionView
-      key={index}
+      key={`${index}-${question.letter.id}-${question.mode}`}
       question={question}
       number={index + 1}
       total={questions.length}
@@ -116,7 +160,10 @@ export function Quiz({ initialScope }: { initialScope?: string }) {
         setIndex(index + 1)
         play(questions[index + 1])
       }}
-    />
+    >
+      {has(cards) && !swapped && <button type="button" className="btn small ghost" onClick={swap}>{f.swap(cards.left)}</button>}
+      {bed && <button type="button" className="btn small ghost" onClick={rest}>{f.rest}</button>}
+    </QuestionView>
   )
 }
 
@@ -126,8 +173,10 @@ function QuestionView(props: {
   total: number
   onPick(letter: Letter): void
   onNext(): void
+  /** Đồ trợ giúp, chỉ hiện khi chưa trả lời */
+  children: ReactNode
 }) {
-  const { question, number, total, onPick, onNext } = props
+  const { question, number, total, onPick, onNext, children } = props
   const { letter, mode, options } = question
   const { lang, s } = useStrings()
   const [picked, setPicked] = useState<Letter | null>(null)
@@ -188,6 +237,7 @@ function QuestionView(props: {
           </div>
         )}
       </div>
+      {!picked && <div className="helpers">{children}</div>}
       {picked && (
         <div className="after">
           {mode === 'look' && <ListenButton text={letter.spoken} label={s.listen} />}

@@ -27,7 +27,7 @@ export function startSync(uid: string, store: LocalStore, cloud: Cloud, onStatus
     const changes = missing(store.read(), remote)
     if (!changes) return
     // Coi như đã gửi để lần học kế tiếp không gửi lại cùng một phần.
-    remote = merge(remote, { ...remote, ...changes.prefs, seen: changes.seen, answers: changes.answers, writings: changes.writings })
+    remote = merge(remote, { ...remote, ...changes.prefs, seen: changes.seen, answers: changes.answers, writings: changes.writings, forge: changes.forge })
     cloud.push(changes).catch(() => {
       failed = true
       onStatus('failed')
