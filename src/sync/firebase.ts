@@ -5,9 +5,9 @@ import {
 } from 'firebase/auth'
 import { arrayUnion, collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, writeBatch, type SnapshotMetadata } from 'firebase/firestore'
 import type { Shared } from '../progress/merge'
-import { emptyProgress, type Answer, type Writing } from '../progress/store'
+import { emptyProgress } from '../progress/store'
 import { isTheme } from '../theme/themes'
-import { decodeAnswer, decodeWriting, encodeAnswer, encodeWriting } from './codec'
+import { decodeAnswer, decodeForge, decodeWriting, encodeAnswer, encodeForge, encodeWriting } from './codec'
 import { emailOf, nameOf } from './username'
 import type { Cloud } from './sync'
 
@@ -34,7 +34,7 @@ export function connect(config: object, emulator = false) {
     return {
       watch(onData, onStatus) {
         let head: Pick<Shared, 'lang' | 'theme' | 'prefsAt' | 'seen'> | null = null
-        let log: Pick<Shared, 'answers' | 'writings'> | null = null
+        let log: Pick<Shared, 'answers' | 'writings' | 'forge'> | null = null
         const meta: { profile?: SnapshotMetadata; logs?: SnapshotMetadata } = {}
 
         const report = () => {
@@ -70,6 +70,7 @@ export function connect(config: object, emulator = false) {
               log = {
                 answers: snap.docs.flatMap((d) => strings(d.get('answers')).map(decodeAnswer)).filter((x) => x !== null),
                 writings: snap.docs.flatMap((d) => strings(d.get('writings')).map(decodeWriting)).filter((x) => x !== null),
+                forge: snap.docs.flatMap((d) => strings(d.get('forge')).map(decodeForge)).filter((x) => x !== null),
               }
               emit()
             }
@@ -79,21 +80,23 @@ export function connect(config: object, emulator = false) {
         return () => stops.forEach((stop) => stop())
       },
 
-      async push({ prefs, seen, answers, writings }) {
+      async push({ prefs, seen, answers, writings, forge }) {
         const batch = writeBatch(db)
         batch.set(profile, { name: nameOf(user.email), ...prefs, ...(seen.length && { seen: arrayUnion(...seen) }) }, { merge: true })
-        const months = new Map<string, { answers: string[]; writings: string[] }>()
-        const month = (x: Answer | Writing) => {
+        const months = new Map<string, { answers: string[]; writings: string[]; forge: string[] }>()
+        const month = (x: { at: string }) => {
           const id = x.at.slice(0, 7)
-          if (!months.has(id)) months.set(id, { answers: [], writings: [] })
+          if (!months.has(id)) months.set(id, { answers: [], writings: [], forge: [] })
           return months.get(id)!
         }
         answers.forEach((a) => month(a).answers.push(encodeAnswer(a)))
         writings.forEach((w) => month(w).writings.push(encodeWriting(w)))
+        forge.forEach((e) => month(e).forge.push(encodeForge(e)))
         for (const [id, m] of months)
           batch.set(doc(logs, id), {
             ...(m.answers.length && { answers: arrayUnion(...m.answers) }),
             ...(m.writings.length && { writings: arrayUnion(...m.writings) }),
+            ...(m.forge.length && { forge: arrayUnion(...m.forge) }),
           }, { merge: true })
         await batch.commit()
       },

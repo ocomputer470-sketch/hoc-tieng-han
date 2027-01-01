@@ -1,6 +1,9 @@
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useSyncExternalStore } from 'react'
 import { REGIONS } from '../content/regions'
 import { useStrings } from '../i18n/useStrings'
+import { LOCK } from '../forge/icons'
+import { useForgeStrings } from '../forge/strings'
+import { Pixel } from '../pixel/Pixel'
 import { Octopus } from '../pixel/Octopus'
 import { type Layout, type Point, TALL, WIDE } from './layouts'
 import { along, roadsOf } from './path'
@@ -17,8 +20,9 @@ const at = ([x, y]: Point, l: Layout): CSSProperties => ({ left: `${(x / l.w) * 
 /** Vùng bạch tuộc đang đứng, giữ lại để khi quay về bản đồ nó vẫn ở đó. */
 let standing = 0
 
-export function WorldMap({ known, total, tag }: { known: number; total: number; tag?: string }) {
+export function WorldMap({ known, total, tag, locked }: { known: number; total: number; tag?: string; locked: boolean }) {
   const { lang, s } = useStrings()
+  const f = useForgeStrings()
   const layout = useLayout()
   const roads = roadsOf(layout)
   const walker = useRef<HTMLDivElement>(null)
@@ -29,6 +33,8 @@ export function WorldMap({ known, total, tag }: { known: number; total: number; 
   const visit = (e: MouseEvent, to: number) => {
     // Mở thẻ mới, hoặc máy tắt hiệu ứng chuyển động: để liên kết chạy như thường.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    // Chưa có giày thì bạch tuộc đứng yên, trang mở ra sẽ nói còn thiếu gì.
+    if (locked && !REGIONS[to]!.ready) return
     const from = standing
     standing = to
     if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -59,9 +65,9 @@ export function WorldMap({ known, total, tag }: { known: number; total: number; 
       <p className="map-title" style={at(layout.title, layout)}>{s.mapTitle}</p>
       {REGIONS.map((r, i) => (
         <a key={r.id} className="place" href={`#/place/${r.id}`} style={at(layout.spots[i]!, layout)} onClick={(e) => visit(e, i)}>
-          <span className={`plaque region-${i + 1}`}>
+          <span className={`plaque region-${i + 1} ${locked && !r.ready ? 'locked-plaque' : ''}`}>
             <strong>{r.title[lang]}</strong>
-            <span>{r.ready ? s.known(known, total) : r.place[lang]}</span>
+            <span>{locked && !r.ready && <span className="lock" role="img" aria-label={f.lockedMark}><Pixel rows={LOCK} /></span>}{r.ready ? s.known(known, total) : r.place[lang]}</span>
             {r.ready && tag && <span className="here">{tag}</span>}
           </span>
         </a>

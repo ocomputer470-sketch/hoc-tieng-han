@@ -4,10 +4,15 @@ import { LESSONS } from './content/lessons'
 import { REGIONS } from './content/regions'
 import type { Lang } from './content/types'
 import { useStrings } from './i18n/useStrings'
+import { getItem } from './forge/items'
+import { getSite } from './forge/sites'
+import { Forge } from './pages/Forge'
+import { ForgeItem } from './pages/ForgeItem'
 import { Home } from './pages/Home'
 import { Learn } from './pages/Learn'
 import { Place } from './pages/Place'
 import { Quiz } from './pages/Quiz'
+import { SitePage } from './pages/Sites'
 import { Write } from './pages/Write'
 import { Octopus } from './pixel/Octopus'
 import { useProgress } from './progress/ProgressContext'
@@ -28,7 +33,7 @@ export function App() {
   const { data: { theme }, setLang, saveFailed } = useProgress()
   const { user, sync } = useAccount()
   const route = useRoute()
-  const [page, param] = route
+  const [page, param, extra] = route
   const path = route.join('/')
 
   useEffect(() => {
@@ -49,6 +54,8 @@ export function App() {
 
   const lesson = LESSONS.find((l) => l.id === param)
   const region = REGIONS.find((r) => r.id === param)
+  const item = getItem(param)
+  const site = getSite(param)
 
   return (
     <div className="app">
@@ -78,6 +85,10 @@ export function App() {
           <Write key={lesson.id} lesson={lesson} />
         ) : page === 'place' && region ? (
           <Place region={region} />
+        ) : page === 'forge' ? (
+          item ? <ForgeItem key={path} item={item} upgrade={extra === 'upgrade' && item.tier === 'common'} /> : <Forge />
+        ) : page === 'site' && site ? (
+          <SitePage key={site.id} site={site} />
         ) : page === 'quiz' ? (
           <Quiz key={param ?? 'all'} initialScope={param} />
         ) : (

@@ -3,7 +3,7 @@ import { createBrowserStore } from '../progress/browserStore'
 import { merge, type Changes, type Shared } from '../progress/merge'
 import { letterStatus } from '../progress/status'
 import { emptyProgress, type Answer } from '../progress/store'
-import { decodeAnswer, decodeWriting, encodeAnswer, encodeWriting } from './codec'
+import { decodeAnswer, decodeForge, decodeWriting, encodeAnswer, encodeForge, encodeWriting } from './codec'
 import { emailOf, NAME_PATTERN, nameOf } from './username'
 import { startSync, type Cloud, type SyncStatus } from './sync'
 
@@ -30,7 +30,7 @@ function account(refuse = false) {
     async push(c) {
       pushes.push(c)
       if (refuse) throw new Error('permission-denied')
-      data = merge(data, { ...data, ...c.prefs, seen: c.seen, answers: c.answers, writings: c.writings })
+      data = merge(data, { ...data, ...c.prefs, seen: c.seen, answers: c.answers, writings: c.writings, forge: c.forge })
       watchers.forEach((w) => w(data))
     },
   }
@@ -164,6 +164,9 @@ test('ghi gọn rồi đọc lại không mất gì, dòng hỏng thì bỏ qua'
   for (const a of [answer(1), answer(2, false)]) expect(decodeAnswer(encodeAnswer(a))).toEqual(a)
   const w = { letterId: 'v-a', mode: 'type-free' as const, misses: 2, at: answer(1).at }
   expect(decodeWriting(encodeWriting(w))).toEqual(w)
+  const e = { kind: 'made' as const, item: 'shoes', at: answer(1).at }
+  expect(decodeForge(encodeForge(e))).toEqual(e)
+  expect(decodeForge('2027|lạ|shoes')).toBe(null)
   expect(decodeAnswer('x')).toBe(null)
   expect(decodeWriting('')).toBe(null)
 })
@@ -174,4 +177,16 @@ test('tên đăng nhập không phân biệt hoa thường và đọc ngược l
   const ok = (s: string) => new RegExp(`^(?:${NAME_PATTERN})$`, 'v').test(s)
   expect(['an', 'Nguyễn', 'a b c', 'a@b.c', 'x'.repeat(21)].some(ok)).toBe(false)
   expect(['an1', 'be-meo_24'].every(ok)).toBe(true)
+})
+
+test('rèn trên máy này thì máy kia có món đó', async () => {
+  const [pc, phone] = [device(), device()]
+  const { cloud } = account()
+  for (const d of [pc, phone]) {
+    d.setOwner('toi')
+    startSync('toi', d, cloud, quiet)
+  }
+  await pc.addForge([{ kind: 'made', item: 'shoes', at: answer(1).at }])
+  await phone.addForge([{ kind: 'recipe', item: 'hoe', at: answer(2).at }])
+  for (const d of [pc, phone]) expect(d.read().forge.map((e) => e.item)).toEqual(['shoes', 'hoe'])
 })

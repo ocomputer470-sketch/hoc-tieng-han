@@ -50,6 +50,7 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
       seen: Array.isArray(saved?.seen) ? saved.seen : base.seen,
       answers: Array.isArray(saved?.answers) ? saved.answers : base.answers,
       writings: Array.isArray(saved?.writings) ? saved.writings : base.writings,
+      forge: Array.isArray(saved?.forge) ? saved.forge : base.forge,
     }
   }
 
@@ -118,6 +119,9 @@ export function createBrowserStore(storage: () => Storage = () => window.localSt
     },
     async addWriting(writing) {
       change((d) => ({ ...d, writings: [...d.writings, writing] }))
+    },
+    async addForge(events) {
+      change((d) => ({ ...d, forge: [...d.forge, ...events] }))
     },
   }
 }

@@ -25,6 +25,19 @@ export interface Writing {
   at: string
 }
 
+/**
+ * Một việc ở xưởng rèn. Chỉ thêm, không sửa: số món còn lại tính từ số lần rèn trừ số lần dùng,
+ * nên hai máy cùng rèn, cùng dùng lúc mất mạng thì gộp lại vẫn đúng.
+ */
+export interface ForgeEvent {
+  /** recipe: mở công thức · made: rèn xong · fine: nâng cấp đồ thường thành dùng mãi · shiny: bản lấp lánh · used: dùng hết một món */
+  kind: (typeof FORGE_KINDS)[number]
+  /** ID trong src/forge/items.ts */
+  item: string
+  at: string
+}
+export const FORGE_KINDS = ['recipe', 'made', 'fine', 'shiny', 'used'] as const
+
 export interface ProgressData {
   lang: Lang
   theme: Theme
@@ -38,6 +51,8 @@ export interface ProgressData {
   answers: Answer[]
   /** Lịch sử tập viết và tập gõ */
   writings: Writing[]
+  /** Công thức và món đồ ở xưởng rèn */
+  forge: ForgeEvent[]
 }
 
 /**
@@ -52,8 +67,9 @@ export interface ProgressStore {
   markSeen(letterId: string): Promise<void>
   addAnswer(answer: Answer): Promise<void>
   addWriting(writing: Writing): Promise<void>
+  addForge(events: ForgeEvent[]): Promise<void>
   /** Báo dữ liệu mới sau mỗi lần ghi, kể cả khi thay đổi đến từ máy khác */
   subscribe(listener: (data: ProgressData) => void): () => void
 }
 
-export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, prefsAt: '', tool: null, seen: [], answers: [], writings: [] })
+export const emptyProgress = (): ProgressData => ({ lang: 'vi', theme: DEFAULT_THEME, prefsAt: '', tool: null, seen: [], answers: [], writings: [], forge: [] })

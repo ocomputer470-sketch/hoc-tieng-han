@@ -1,5 +1,8 @@
 import { LESSONS } from '../content/lessons'
 import { LETTERS } from '../content/letters'
+import { canTravel, stockOf, weakLetters } from '../forge/bag'
+import { getItem } from '../forge/items'
+import { useForgeStrings } from '../forge/strings'
 import { useStrings } from '../i18n/useStrings'
 import { WorldMap } from '../map/WorldMap'
 import { Octopus } from '../pixel/Octopus'
@@ -8,7 +11,10 @@ import { letterStatus } from '../progress/status'
 
 export function Home() {
   const { s } = useStrings()
+  const f = useForgeStrings()
   const { data } = useProgress()
+  const travel = canTravel(data.forge)
+  const weak = stockOf(data.forge, getItem('map')!).made ? weakLetters(data).length : 0
   const status = new Map(LETTERS.map((l) => [l.id, letterStatus(data, l.id)]))
   const known = LETTERS.filter((l) => status.get(l.id) === 'known').length
   const started = LETTERS.some((l) => status.get(l.id) !== 'new')
@@ -25,14 +31,15 @@ export function Home() {
         <h1>{s.homeTitle}</h1>
         <div className="talk small">
           <Octopus mood={next ? 'idle' : 'happy'} />
-          <p className="bubble">{!nextName ? s.homeDone : started ? s.homeResume(nextName) : s.homeStart(nextName)}</p>
+          <p className="bubble">{!nextName ? s.homeDone : started ? s.homeResume(nextName) : s.homeStart(nextName)}{!travel && ` ${f.mapNote}`}</p>
         </div>
         <div className="intro-actions">
           {next && <a className="btn" href={`#/learn/${next.id}/${letterId}`}>{started ? s.resume : s.start}</a>}
           <a className={next ? 'btn ghost' : 'btn'} href="#/quiz">{s.mix}</a>
+          <a className="btn ghost" href="#/forge">{f.toForge}</a>
         </div>
       </section>
-      <WorldMap known={known} total={LETTERS.length} tag={next && (started ? s.resume : s.start)} />
+      <WorldMap known={known} total={LETTERS.length} tag={weak > 0 ? f.weakTag(weak) : next && (started ? s.resume : s.start)} locked={!travel} />
     </>
   )
 }
